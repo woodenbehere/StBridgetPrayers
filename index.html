@@ -308,6 +308,39 @@ svg.shroud{display:block;width:100%;height:auto;margin:0 auto;cursor:pointer}
 .sh-info .btn{margin-top:10px;width:100%;min-height:46px}
 .dots-today{animation:shglow 2.2s ease-in-out 3}
 @keyframes shglow{0%,100%{filter:drop-shadow(0 0 1px rgba(224,160,40,.6))}50%{filter:drop-shadow(0 0 5px rgba(224,160,40,1))}}
+/* Achievements: gold medals */
+.ach-card{background:var(--paper);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.ach-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ach-head h2{font-family:var(--f-display);font-weight:600;font-size:20px;margin:0}
+.ach-head span{font-family:var(--f-ui);font-size:13px;color:var(--muted)}
+.ach-bar{height:5px;border-radius:3px;background:var(--bead);overflow:hidden}
+.ach-bar i{display:block;height:100%;background:var(--gold)}
+.ach-row{display:flex;gap:8px;align-items:center}
+.ach-row .medal-btn{flex:1;max-width:72px}
+.ach-row .ach-more{margin-left:auto;flex:none}
+.medal-btn{border:none;background:none;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;color:var(--ink)}
+.medal-btn svg{width:100%;max-width:64px;height:auto;display:block}
+.medal-btn .mn{font-family:var(--f-ui);font-size:11.5px;line-height:1.25;text-align:center;overflow-wrap:anywhere}
+.medal-btn.locked .mn{color:var(--muted)}
+.medal-btn .mp{width:70%;height:3px;border-radius:2px;background:var(--bead);overflow:hidden}
+.medal-btn .mp i{display:block;height:100%;background:var(--gold)}
+.ach-cat{font-family:var(--f-ui);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:18px 0 6px}
+.ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 6px}
+@media (min-width:560px){.ach-grid{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:360px){.ach-grid{grid-template-columns:repeat(3,1fr)}}
+.ach-detail{text-align:center}
+.ach-detail svg{width:110px;height:110px;margin:4px auto 0;display:block}
+.ach-detail h3{margin-top:6px}
+.ach-detail p{margin:6px 0 0;font-size:18px}
+.ach-detail .meta{font-size:14px}
+.ach-detail .sh-bar{margin:10px auto 0;max-width:260px}
+.ach-new{display:flex;flex-direction:column;gap:10px;margin-top:8px;text-align:left}
+.ach-new div{display:flex;gap:12px;align-items:center}
+.ach-new svg{width:54px;height:54px;flex:none}
+.ach-new b{font-family:var(--f-display);font-weight:600;font-size:17px;display:block}
+.ach-new span{font-size:15.5px;color:var(--muted)}
+.medal-glint{animation:glint 2.4s ease-in-out 2}
+@keyframes glint{0%,100%{filter:drop-shadow(0 0 0 rgba(216,180,94,0))}50%{filter:drop-shadow(0 0 10px rgba(216,180,94,.9))}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -355,6 +388,7 @@ svg.shroud{display:block;width:100%;height:auto;margin:0 auto;cursor:pointer}
         <button class="btn primary" id="prayBtn">Today’s Prayers</button>
         <button class="btn" id="newBtn">Start a New Year</button>
       </div>
+      <section class="ach-card" id="achCard" aria-label="Achievements"></section>
       <div class="sync">Your history is saved on this phone only.
         <div style="display:flex;flex-wrap:wrap;column-gap:16px;justify-content:center;margin-top:4px">
           <button class="link-btn" id="exportBtn">Save a backup</button>
@@ -370,7 +404,7 @@ svg.shroud{display:block;width:100%;height:auto;margin:0 auto;cursor:pointer}
     </div>
   </div>
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v6</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=St%20Bridget%20Prayers" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v7</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=St%20Bridget%20Prayers" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -483,6 +517,32 @@ svg.shroud{display:block;width:100%;height:auto;margin:0 auto;cursor:pointer}
     <div class="sh-tools"><div class="sh-legend"><span><i style="background:#b3202f"></i>Honored</span><span><i style="background:#e0a92e;box-shadow:0 0 4px #e0a92e"></i>Today</span><span><i style="background:rgba(110,80,50,.45)"></i>Still to honor</span></div>
       <div class="zoom-btns" role="group" aria-label="Zoom"><button id="shZoomOut" aria-label="Zoom out">−</button><button id="shZoomIn" aria-label="Zoom in">+</button></div></div>
     <div class="sh-info" id="shInfo" aria-live="polite"></div>
+  </div>
+</div>
+
+<div class="overlay" id="achOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="achTitle">
+    <div class="sheet-head"><h3 id="achTitle">Achievements</h3><button class="close" id="achClose" aria-label="Close achievements">×</button></div>
+    <p class="meta" id="achSub" style="margin:0 0 4px"></p>
+    <div id="achBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="achDetailOverlay" hidden>
+  <div class="sheet dialog ach-detail" role="dialog" aria-modal="true" aria-labelledby="achDTitle">
+    <div id="achDMedal"></div>
+    <h3 id="achDTitle"></h3>
+    <p id="achDDesc"></p>
+    <div id="achDProg"></div>
+    <div class="row"><button class="btn primary" id="achDClose">Close</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="achNewOverlay" hidden>
+  <div class="sheet dialog celeb" role="dialog" aria-modal="true" aria-labelledby="achNewTitle" style="padding-top:20px">
+    <h3 id="achNewTitle">Achievement earned</h3>
+    <div class="ach-new" id="achNewList"></div>
+    <div class="row"><button class="btn" id="achNewAll">See all</button><button class="btn primary" id="achNewDone">Thanks be to God</button></div>
   </div>
 </div>
 
@@ -965,7 +1025,7 @@ function drawKind(){
 }
 $("kindSeg").addEventListener("click",e=>{const b=e.target.closest("[data-kind]");if(!b||b.dataset.kind===kind)return;kind=b.dataset.kind;state.defaultKind=kind;editing=false;save();render()});
 
-function render(){syncView();drawKind();drawIntent();drawCrown();drawNav();drawStats();drawNote();drawHistory();
+function render(){syncView();drawKind();drawIntent();drawCrown();drawNav();drawStats();drawNote();drawHistory();checkAch();drawAchCard();
   const c=current();$("prayBtn").textContent=c&&count(c)>=total(c)?"The Prayers":"Today’s Prayers";}
 
 /* ---------- marking days ---------- */
@@ -1136,7 +1196,7 @@ try{const v=+localStorage.getItem(LS_KEY+"-size");if(v>=0&&v<SIZES.length&&local
 function applySize(){$("prayBody").style.setProperty("--ps",SIZES[sizeI]);$("sizeDown").disabled=sizeI===0;$("sizeUp").disabled=sizeI===SIZES.length-1}
 function setSize(d){sizeI=Math.max(0,Math.min(SIZES.length-1,sizeI+d));try{localStorage.setItem(LS_KEY+"-size",sizeI)}catch(e){}applySize()}
 $("sizeDown").onclick=()=>setSize(-1);$("sizeUp").onclick=()=>setSize(1);applySize();
-$("langBtn").onclick=()=>{lang=lang==="la"?"en":"la";try{localStorage.setItem(LS_KEY+"-lang",lang)}catch(e){}redrawKeepingPlace()};
+$("langBtn").onclick=()=>{lang=lang==="la"?"en":"la";if(lang==="la")flagAch("latin");try{localStorage.setItem(LS_KEY+"-lang",lang)}catch(e){}redrawKeepingPlace()};
 
 /* ---------- the Shroud: 5,475 wounds ----------
    Two figures, front and back, side by side on a linen cloth. 5,475 small marks are placed where the
@@ -1283,8 +1343,154 @@ $("shroudSvg").addEventListener("click",e=>{
   if(!best){shSel=null}else{const r=SHROUD_REGIONS[k].findIndex(R=>R.parts.includes(best.part));shSel=r===shSel?null:r}
   drawShroud();
 });
-$("shroudBtn").onclick=()=>{shSel=null;shZoom=0;drawShroud();applyShZoom();show("shroudOverlay");$("shroudOverlay").querySelector(".sheet").scrollTop=0;$("shFrame").scrollTop=0};
+$("shroudBtn").onclick=()=>{flagAch("shroud");shSel=null;shZoom=0;drawShroud();applyShZoom();show("shroudOverlay");$("shroudOverlay").querySelector(".sheet").scrollTop=0;$("shFrame").scrollTop=0};
 $("shroudClose").onclick=()=>hide("shroudOverlay");
+
+/* ---------- achievements ----------
+   Each achievement is worked out from your history (nothing extra is tracked except opening the
+   Shroud and praying in Latin). The date it was first earned is kept in state.ach.
+   ✎ Names and descriptions can be edited here; "goal" is the number needed. */
+const ACH_CATS=[
+  {id:"begin",name:"Beginnings",icon:"cross"},
+  {id:"streak",name:"Faithfulness",icon:"flame"},
+  {id:"wounds",name:"The Wounds",icon:"drop"},
+  {id:"crown",name:"The Crown",icon:"crown"},
+  {id:"feast",name:"Feasts & Seasons",icon:"star"},
+  {id:"devotion",name:"Devotion",icon:"book"},
+  {id:"twelve",name:"Twelve Years",icon:"laurel"}
+];
+const ACHIEVEMENTS=[
+  {id:"begin",cat:"begin",name:"The First Step",desc:"Begin a devotion.",goal:1,v:S=>S.started},
+  {id:"day1",cat:"begin",name:"The First Day",desc:"Pray your first full day of the prayers.",goal:1,v:S=>S.days},
+  {id:"morning",cat:"begin",name:"Morning Offering",desc:"Mark a day prayed before 7 in the morning.",goal:1,v:S=>S.morning},
+  {id:"night",cat:"begin",name:"Night Watch",desc:"Mark a day prayed after 9 at night.",goal:1,v:S=>S.night},
+  {id:"s3",cat:"streak",name:"Three Days",desc:"Pray 3 days in a row.",goal:3,v:S=>S.longest},
+  {id:"s7",cat:"streak",name:"A Week with Christ",desc:"Pray 7 days in a row.",goal:7,v:S=>S.longest},
+  {id:"s15",cat:"streak",name:"Fifteen Days",desc:"Pray 15 days in a row, one for each prayer.",goal:15,v:S=>S.longest},
+  {id:"s30",cat:"streak",name:"A Month of Faithfulness",desc:"Pray 30 days in a row.",goal:30,v:S=>S.longest},
+  {id:"s40",cat:"streak",name:"Forty Days",desc:"Pray 40 days in a row, as Our Lord fasted forty days in the desert.",goal:40,v:S=>S.longest},
+  {id:"s100",cat:"streak",name:"One Hundred Days",desc:"Pray 100 days in a row.",goal:100,v:S=>S.longest},
+  {id:"s182",cat:"streak",name:"Half a Year Unbroken",desc:"Pray 182 days in a row.",goal:182,v:S=>S.longest},
+  {id:"s365",cat:"streak",name:"A Year Unbroken",desc:"Pray 365 days in a row without missing a day.",goal:365,v:S=>S.longest},
+  {id:"of1000",cat:"wounds",name:"A Thousand Our Fathers",desc:"Pray 1,000 Our Fathers and Hail Marys in all.",goal:1000,v:S=>S.of},
+  {id:"w25",cat:"wounds",name:"A Quarter of the Wounds",desc:"Honor 1,369 of the 5,475 wounds in one year of prayer.",goal:1369,v:S=>S.bestOne},
+  {id:"w50",cat:"wounds",name:"Half the Wounds",desc:"Honor 2,738 of the 5,475 wounds in one year of prayer.",goal:2738,v:S=>S.bestOne},
+  {id:"w75",cat:"wounds",name:"Three Quarters of the Wounds",desc:"Honor 4,106 of the 5,475 wounds in one year of prayer.",goal:4106,v:S=>S.bestOne},
+  {id:"w100",cat:"wounds",name:"Every Wound Honored",desc:"Complete the one-year devotion: all 5,475 wounds honored.",goal:5475,v:S=>S.bestOne},
+  {id:"perfect",cat:"wounds",name:"A Perfect Year",desc:"Complete the one-year devotion without needing to make up a single day.",goal:1,v:S=>S.perfect},
+  {id:"twice",cat:"wounds",name:"Year upon Year",desc:"Complete the one-year devotion twice.",goal:2,v:S=>S.oneDone},
+  {id:"of10k",cat:"wounds",name:"Ten Thousand Our Fathers",desc:"Pray 10,000 Our Fathers and Hail Marys in all.",goal:10000,v:S=>S.of},
+  {id:"crown1",cat:"crown",name:"A Full Crown",desc:"Pray every day of one month’s crown of thorns.",goal:1,v:S=>S.fullMonths},
+  {id:"crown6",cat:"crown",name:"Six Crowns",desc:"Complete six full months of prayer.",goal:6,v:S=>S.fullMonths},
+  {id:"crown12",cat:"crown",name:"Twelve Crowns",desc:"Complete twelve full months of prayer.",goal:12,v:S=>S.fullMonths},
+  {id:"goodfri",cat:"feast",name:"Good Friday",desc:"Pray the prayers on Good Friday.",goal:1,v:S=>S.goodFriday},
+  {id:"holyweek",cat:"feast",name:"Holy Week",desc:"Pray every day of Holy Week, Palm Sunday through Holy Saturday.",goal:1,v:S=>S.holyWeek},
+  {id:"bridget",cat:"feast",name:"St. Bridget’s Feast",desc:"Pray on July 23, the feast of St. Bridget of Sweden.",goal:1,v:S=>S.bridget},
+  {id:"fridays",cat:"feast",name:"Fifty-Two Fridays",desc:"Pray on 52 Fridays, the day of the Passion.",goal:52,v:S=>S.fridays},
+  {id:"madeup",cat:"devotion",name:"Faithful Return",desc:"Make up a missed day.",goal:1,v:S=>S.madeUp},
+  {id:"refl1",cat:"devotion",name:"First Reflection",desc:"Write a reflection on a day you prayed.",goal:1,v:S=>S.refl},
+  {id:"refl10",cat:"devotion",name:"Ten Reflections",desc:"Write 10 reflections.",goal:10,v:S=>S.refl},
+  {id:"refl50",cat:"devotion",name:"A Book of Reflections",desc:"Write 50 reflections.",goal:50,v:S=>S.refl},
+  {id:"journal5",cat:"devotion",name:"Keeper of Intentions",desc:"Save 5 intentions in your journal.",goal:5,v:S=>S.journal},
+  {id:"latin",cat:"devotion",name:"Lingua Latina",desc:"Pray the prayers in Latin.",goal:1,v:S=>S.latin},
+  {id:"shroud",cat:"devotion",name:"Before the Shroud",desc:"Open the Shroud to contemplate the wounds you have honored.",goal:1,v:S=>S.shroud},
+  {id:"t1",cat:"twelve",name:"The First of Twelve",desc:"Complete the first year of the twelve-year devotion.",goal:1,v:S=>S.twelveYears},
+  {id:"t3",cat:"twelve",name:"Three Years",desc:"Complete 3 years of the twelve-year devotion.",goal:3,v:S=>S.twelveYears},
+  {id:"t6",cat:"twelve",name:"Halfway to Twelve",desc:"Complete 6 years of the twelve-year devotion.",goal:6,v:S=>S.twelveYears},
+  {id:"t9",cat:"twelve",name:"Nine Years",desc:"Complete 9 years of the twelve-year devotion.",goal:9,v:S=>S.twelveYears},
+  {id:"t12",cat:"twelve",name:"Twelve Years Complete",desc:"Complete all twelve years of the seven prayers.",goal:12,v:S=>S.twelveYears}
+];
+function easterOf(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da,12)}
+function achStats(){
+  const S={started:state.commitments.length,days:0,of:0,longest:0,madeUp:0,refl:0,journal:journal().length,bestOne:0,perfect:0,oneDone:0,twelveYears:0,fullMonths:0,
+    goodFriday:0,holyWeek:0,bridget:0,fridays:0,morning:0,night:0,latin:(state.flags&&state.flags.latin)?1:0,shroud:(state.flags&&state.flags.shroud)?1:0};
+  const fridays=new Set();
+  for(const c of state.commitments){
+    const per=KINDS[c.kind].perDay,idx=Object.keys(c.prayed||{}).map(Number).sort((a,b)=>a-b),n=idx.length;
+    S.days+=n;S.of+=n*per;S.madeUp+=Object.keys(c.madeUp||{}).length;S.refl+=Object.values(c.reflections||{}).filter(r=>r&&r.text).length;
+    let run=0,prev=-2;for(const i of idx){run=i===prev+1?run+1:1;prev=i;if(run>S.longest)S.longest=run}
+    if(c.kind==="one"){S.bestOne=Math.max(S.bestOne,n*15);if(n>=total(c)){S.oneDone++;if(!Object.keys(c.madeUp||{}).length)S.perfect=1}}
+    else{let y=0;for(let k=0;k<12;k++)if(yearCount(c,k)>=YEAR_DAYS)y++;S.twelveYears=Math.max(S.twelveYears,y)}
+    const years=Math.ceil(total(c)/YEAR_DAYS);
+    for(let y=0;y<years;y++){const ms=monthsOf(c,y);for(const r of ms){if(r.to<=r.from)continue;let all=true;for(let i=r.from;i<r.to;i++)if(!c.prayed[i]){all=false;break}if(all)S.fullMonths++}}
+    const set=new Set(idx);
+    for(const i of idx){
+      const d=dateOf(c,i),iso=c.prayed[i],at=new Date(iso),same=!isNaN(at)&&midnight(at).getTime()===midnight(d).getTime();
+      if(d.getDay()===5)fridays.add(d.toDateString());
+      if(d.getMonth()===6&&d.getDate()===23)S.bridget=1;
+      const gf=easterOf(d.getFullYear());gf.setDate(gf.getDate()-2);if(midnight(gf).getTime()===midnight(d).getTime())S.goodFriday=1;
+      if(same&&at.getHours()<7)S.morning=1;if(same&&at.getHours()>=21)S.night=1;
+    }
+    // Holy Week: Palm Sunday through Holy Saturday, all prayed in this devotion
+    const y0=dateOf(c,0).getFullYear(),y1=dateOf(c,total(c)-1).getFullYear();
+    for(let y=y0;y<=y1&&!S.holyWeek;y++){const e=easterOf(y);let ok=true;for(let k=-7;k<=-1;k++){const d=new Date(e.getFullYear(),e.getMonth(),e.getDate()+k,12),i=idxOfDate(c,d);if(i<0||i>=total(c)||!set.has(i)){ok=false;break}}if(ok)S.holyWeek=1}
+  }
+  S.fridays=fridays.size;return S;
+}
+let achPending=[],achFirstRun=false;
+function checkAch(){
+  if(!state.ach)state.ach={};
+  const S=achStats(),now=new Date().toISOString(),fresh=[];
+  for(const a of ACHIEVEMENTS)if(!state.ach[a.id]&&a.v(S)>=a.goal){state.ach[a.id]=now;fresh.push(a)}
+  if(!fresh.length)return;
+  const first=!state.achInit;state.achInit=true;save();achPending.push(...fresh);if(first)achFirstRun=true;flushAch();
+}
+function flagAch(f){state.flags=state.flags||{};if(state.flags[f])return;state.flags[f]=true;save();checkAch();drawAchCard()}
+function flushAch(){
+  if(!achPending.length||!$("lockScreen").hidden)return;
+  const list=achPending.splice(0);
+  $("achNewTitle").textContent=achFirstRun?`You’ve already earned ${list.length===1?"an achievement":list.length+" achievements"}`:list.length===1?"Achievement earned":`${list.length} achievements earned`;achFirstRun=false;
+  $("achNewList").innerHTML=list.map(a=>`<div>${medalSvg(a,true,true)}<p style="margin:0"><b>${esc(a.name)}</b><span>${esc(a.desc)}</span></p></div>`).join("");
+  show("achNewOverlay");petals();
+}
+$("achNewDone").onclick=()=>hide("achNewOverlay");
+$("achNewAll").onclick=()=>{hide("achNewOverlay");openAch()};
+const ACH_ICONS={
+  cross:'<path d="M-3,-13h6v8h8v6h-8v14h-6V1h-8v-6h8z"/>',
+  flame:'<path d="M0,-14C5,-7 9,-3 9,3A9,9 0 0 1 -9,3C-9,-2 -6,-5 -4,-8C-3,-4 -1,-2 1,-2C2,-6 1,-10 0,-14Z"/>',
+  drop:'<path d="M0,-14C6,-5 8,-1 8,3A8,8 0 0 1 -8,3C-8,-1 -6,-5 0,-14Z"/>',
+  crown:'<path d="M-12,7L-13,-7L-6,-1L0,-11L6,-1L13,-7L12,7Z"/><rect x="-12" y="9" width="24" height="4" rx="1"/>',
+  star:'<polygon points="0,-14 3.5,-4.6 13.3,-4.3 5.6,1.8 8.2,11.3 0,5.8 -8.2,11.3 -5.6,1.8 -13.3,-4.3 -3.5,-4.6"/>',
+  book:'<path d="M-12,-10C-7,-11 -3,-10 -1,-8V11C-3,9 -7,8 -12,9Z"/><path d="M12,-10C7,-11 3,-10 1,-8V11C3,9 7,8 12,9Z"/>',
+  laurel:'<path d="M0,12C-9,8 -12,0 -11,-10M0,12C9,8 12,0 11,-10" fill="none" stroke-width="2.4"/><ellipse cx="-11" cy="-3" rx="2.4" ry="4.2" transform="rotate(-25 -11 -3)"/><ellipse cx="-9" cy="5" rx="2.4" ry="4.2" transform="rotate(-50 -9 5)"/><ellipse cx="11" cy="-3" rx="2.4" ry="4.2" transform="rotate(25 11 -3)"/><ellipse cx="9" cy="5" rx="2.4" ry="4.2" transform="rotate(50 9 5)"/><path d="M-3,-6h6v4h4v4h-4v8h-6V2h-4v-4h4z"/>'
+};
+function medalSvg(a,earned,glint){
+  const cat=ACH_CATS.find(c=>c.id===a.cat),ic=ACH_ICONS[cat.icon],uid="m"+Math.random().toString(36).slice(2,7);
+  if(!earned)return `<svg viewBox="-32 -32 64 64" aria-hidden="true"><circle r="27" fill="var(--bead)" stroke="var(--bead-edge)" stroke-width="1.5"/><circle r="21" fill="none" stroke="var(--bead-edge)" stroke-width="1" stroke-dasharray="2 2.5"/><g fill="var(--bead-edge)" stroke="var(--bead-edge)" opacity=".8">${ic}</g></svg>`;
+  return `<svg viewBox="-32 -32 64 64" aria-hidden="true"${glint?' class="medal-glint"':''}><defs><radialGradient id="${uid}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f6e3a4"/><stop offset=".55" stop-color="#d4a94c"/><stop offset="1" stop-color="#9c7424"/></radialGradient></defs>
+    <circle r="28" fill="#7d1624"/><circle r="25.5" fill="url(#${uid})" stroke="#8a6418" stroke-width="1"/><circle r="20.5" fill="none" stroke="#fbeec4" stroke-width="1" opacity=".7"/>
+    <g fill="#7d1624" stroke="#7d1624">${ic}</g></svg>`;
+}
+function achProgress(a,S){return Math.min(a.v(S),a.goal)}
+function medalBtn(a,S,small){
+  const earned=!!(state.ach&&state.ach[a.id]),cur=achProgress(a,S);
+  const prog=!earned&&a.goal>1?`<span class="mp"><i style="width:${(cur/a.goal*100).toFixed(1)}%"></i></span>`:"";
+  return `<button class="medal-btn${earned?"":" locked"}" data-ach="${a.id}" aria-label="${esc(a.name)}: ${earned?"earned":"not yet earned"}">${medalSvg(a,earned)}${small?"":`<span class="mn">${esc(a.name)}</span>${prog}`}</button>`;
+}
+function drawAchCard(){
+  const el=$("achCard");if(!el)return;const S=achStats(),got=ACHIEVEMENTS.filter(a=>state.ach&&state.ach[a.id]);
+  const recent=[...got].sort((a,b)=>state.ach[b.id].localeCompare(state.ach[a.id])).slice(0,4);
+  const next=ACHIEVEMENTS.filter(a=>!(state.ach&&state.ach[a.id])).sort((a,b)=>achProgress(b,S)/b.goal-achProgress(a,S)/a.goal).slice(0,Math.max(0,4-recent.length));
+  el.innerHTML=`<div class="ach-head"><h2>Achievements</h2><span>${got.length} of ${ACHIEVEMENTS.length}</span></div>
+    <div class="ach-bar"><i style="width:${(got.length/ACHIEVEMENTS.length*100).toFixed(1)}%"></i></div>
+    <div class="ach-row">${[...recent,...next].map(a=>medalBtn(a,S,true)).join("")}<button class="link-btn ach-more" id="achOpen">View all ›</button></div>`;
+  $("achOpen").onclick=openAch;
+}
+function openAch(){
+  const S=achStats(),got=ACHIEVEMENTS.filter(a=>state.ach&&state.ach[a.id]).length;
+  $("achSub").textContent=`${got} of ${ACHIEVEMENTS.length} earned. Tap a medal to see what it honors.`;
+  $("achBody").innerHTML=ACH_CATS.map(c=>`<div class="ach-cat">${esc(c.name)}</div><div class="ach-grid">${ACHIEVEMENTS.filter(a=>a.cat===c.id).map(a=>medalBtn(a,S)).join("")}</div>`).join("");
+  show("achOverlay");$("achOverlay").querySelector(".sheet").scrollTop=0;
+}
+function openAchDetail(id){
+  const a=ACHIEVEMENTS.find(x=>x.id===id);if(!a)return;const S=achStats(),when=state.ach&&state.ach[id],cur=achProgress(a,S);
+  $("achDMedal").innerHTML=medalSvg(a,!!when,!!when);$("achDTitle").textContent=a.name;$("achDDesc").textContent=a.desc;
+  $("achDProg").innerHTML=when?`<p class="meta">Earned ${fmtDate(when)}</p>`:a.goal>1?`<div class="sh-bar"><i style="width:${(cur/a.goal*100).toFixed(1)}%"></i></div><p class="meta">${nf(cur)} of ${nf(a.goal)}</p>`:`<p class="meta">Not yet earned</p>`;
+  show("achDetailOverlay");
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ach]");if(b)openAchDetail(b.dataset.ach)});
+$("achClose").onclick=()=>hide("achOverlay");
+$("achDClose").onclick=()=>hide("achDetailOverlay");
 
 /* ---------- overlays, toast, petals ---------- */
 function show(id){$(id).hidden=false}
@@ -1423,7 +1629,7 @@ function lock(mode){
   else if(lockMode==="clear")setLockText("Clear all history?","Enter your PIN to permanently delete every year of prayer, intention, reflection and journal entry.",true);
   else setLockText("Create a 4-digit PIN","You’ll enter it each time you open this page.");
 }
-function unlock(){document.body.classList.remove("locked");wrapEl.inert=false;$("lockScreen").hidden=true;entry="";fails=0}
+function unlock(){document.body.classList.remove("locked");wrapEl.inert=false;$("lockScreen").hidden=true;entry="";fails=0;setTimeout(flushAch,350)}
 function bad(msg){const d=$("pinDots");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake");entry="";drawDots();$("lockMsg").textContent=msg;$("lockMsg").classList.add("err")}
 function submitPin(){
   if(lockMode==="clear"){
