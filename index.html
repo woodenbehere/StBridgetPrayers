@@ -206,6 +206,31 @@ details[open] > summary::after{content:"–"}
 details.psec .prayer p:not(.rub),details.psec > summary .t{transition:color .6s ease}
 details.psec.done > summary .t,details.psec.done .prayer p:not(.rub){color:var(--crimson)}
 details.psec.done > summary .n{background:var(--crimson);border-color:var(--crimson);color:#fff}
+/* icon rows (Our Father, Hail Mary, the prayer) and the swipeable next-prayer box */
+.bd-row{display:flex;gap:8px;margin:6px 0 12px;flex-wrap:wrap}
+.bd-btn{width:48px;height:48px;padding:3px;border:none;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:12px}
+.bd-btn svg{display:block;width:100%;height:100%;overflow:visible}
+.bd-btn .hp-o,.bd-btn .hp-i{fill:transparent;stroke:var(--bead-edge);stroke-width:1.8;transition:fill .35s,stroke .35s}
+.bd-btn .hp-c{fill:none;stroke:var(--bead-edge);stroke-width:2;stroke-linecap:round;transition:stroke .35s}
+.bd-btn.on .hp-o{fill:var(--crimson);stroke:var(--crimson-deep)}
+.bd-btn.on .hp-i{fill:var(--crimson-light);stroke:var(--crimson-deep)}
+.bd-btn.on .hp-c{stroke:var(--crimson-deep)}
+.bd-btn.on svg{filter:drop-shadow(0 0 3px var(--glow))}
+.bd-btn.gold .hp-o{fill:var(--gold);stroke:var(--crimson-deep)}
+.bd-btn.gold .hp-i{fill:#ecd28e;stroke:var(--crimson-deep)}
+.bd-btn.gold .hp-c{stroke:var(--gold-ink)}
+.bd-btn.next{background:var(--blue-soft)}
+.bd-btn.pop svg{animation:bdpop .45s cubic-bezier(.2,.9,.25,1.3)}
+@keyframes bdpop{0%{transform:scale(.5) rotate(-30deg)}100%{transform:scale(1) rotate(0)}}
+.next-prayer{touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--blue-soft);border-radius:12px;padding:10px 14px;margin:0 0 16px}
+.next-prayer .np-label{display:block;font-family:var(--f-ui);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);font-weight:600}
+.next-prayer .np-hint{float:right;font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--muted)}
+.next-prayer .np-of{text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)}
+.next-prayer p{margin:6px 0 0;font-size:calc(18px * var(--ps));line-height:1.6}
+.next-prayer p + p{margin-top:8px}
+.np-nav{display:flex;justify-content:space-between;margin-top:8px}
+.np-nav button{min-height:40px;border:none;background:none;font-family:var(--f-ui);font-size:14px;font-weight:500;color:var(--blue);padding:4px 2px}
+.np-nav button:disabled{opacity:.35}
 details.sub{border:none;margin:0 0 4px;background:var(--bg);border-radius:12px;padding:0 12px}
 details.sub > summary{min-height:46px;font-family:var(--f-ui);font-size:14.5px;font-weight:500;color:var(--blue);letter-spacing:.02em}
 details.sub > summary::after{font-size:20px}
@@ -404,7 +429,7 @@ svg.shroud{display:block;width:100%;height:auto;margin:0 auto;cursor:pointer}
     </div>
   </div>
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v7</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=St%20Bridget%20Prayers" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v8</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=St%20Bridget%20Prayers" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -1140,12 +1165,14 @@ function drawPrayers(){
   if(c&&c.intention)h+=`<div class="pray-intent"><span class="label">${T("Praying for","Pro intentione")}</span><p>${esc(c.intention)}</p></div>`;
   h+=sec("✝",esc(D.introTitle),para(D.intro),false,"c");
   let step=0;
-  if(D.opening)h+=sec("✝",esc(D.openingTitle),para(D.opening),false,"c",null,step++);
+  const cs=curStep(),hint=`<p class="rub">${T("Tap each icon as you pray, or swipe the box below the icons: left for the next prayer, right to go back.","Singula signa tange dum oras, vel arcam sub signis trahe: sinistrorsum ad proximam orationem, dextrorsum retro.")}</p>`;
+  const rowBody=(st,staticHtml,rub)=>(rub?`<p class="rub">${esc(rub)}</p>`:"")+bdRow(st)+(st===cs?`<div class="next-slot">${nextBox(st)}</div>`:staticHtml);
+  if(D.opening)h+=sec("✝",esc(D.openingTitle),(step===0?hint:"")+rowBody(step,para(D.opening)),false,"c",null,step++);
   D.prayers.forEach((p,k)=>{
-    const body=`<p class="rub">${esc(D.rubric)}</p>${sub(T("Our Father","Pater Noster"),P.ourFather)}${sub(T("Hail Mary","Ave Maria"),P.hailMary)}<div style="height:10px"></div>${para(p.text)}`;
-    h+=sec(k+1,esc(p.title),body,false,"",k,step++);
+    const stat=`${sub(T("Our Father","Pater Noster"),P.ourFather)}${sub(T("Hail Mary","Ave Maria"),P.hailMary)}<div style="height:10px"></div>${para(p.text)}`;
+    h+=sec(k+1,esc(p.title),(step===0?hint:"")+rowBody(step,stat,D.rubric),false,"",k,step++);
   });
-  if(D.closing)h+=sec("✝",esc(D.closingTitle),para(D.closing),false,"c",null,step++);
+  if(D.closing)h+=sec("✝",esc(D.closingTitle),rowBody(step,para(D.closing)),false,"c",null,step++);
   h+=sec("★",esc(D.promisesTitle),(D.promisesIntro?`<p>${esc(D.promisesIntro)}</p>`:"")+`<ol class="promises">${D.promises.map(t=>`<li><span>${esc(t)}</span></li>`).join("")}</ol>`+(D.promisesNote?`<p class="pnote">${esc(D.promisesNote)}</p>`:""),false,"c");
   // mark-today button
   let act="";
@@ -1160,6 +1187,118 @@ function drawPrayers(){
   $("prayBody").innerHTML=h;
   applyProgress();
 }
+/* ---------- icon rows and the swipe box ----------
+   Each prayer has a row of icons: praying hands (Our Father), a rose (Hail Mary), and a picture for
+   the prayer itself. Tap the icons as you pray, or swipe the box under them: left for the next prayer,
+   right to go back. Kept per devotion for today only. When every row is finished, today is marked prayed. */
+const BD_ICON={
+  of:`<circle class="hp-i" r="24"/><g transform="scale(.7) translate(0,2)"><path class="hp-o" d="M1,-24 C5,-23 7,-18 8,-11 L10.5,3 C11.2,7 12.5,9.5 15,11.5 L9.5,18.5 L1,12 Z"/><path class="hp-o" d="M-1,-24 C-5,-23 -7,-18 -8,-11 L-10.5,3 C-11.2,7 -12.5,9.5 -15,11.5 L-9.5,18.5 L-1,12 Z"/><path class="hp-i" d="M9.5,18.5 L15,11.5 L21,16 L15.5,23 Z"/><path class="hp-i" d="M-9.5,18.5 L-15,11.5 L-21,16 L-15.5,23 Z"/></g>`,
+  hm:(()=>{let o="",n="";for(let k=0;k<5;k++)o+=`<ellipse class="hp-o" cx="0" cy="-11" rx="11" ry="13" transform="rotate(${k*72})"/>`;for(let k=0;k<5;k++)n+=`<ellipse class="hp-i" cx="0" cy="-6" rx="6.5" ry="8.5" transform="rotate(${k*72+36})"/>`;return o+n+`<path class="hp-c" d="M0,-3 C4,-3 4,3 0,3 C-5,3 -5,-5 1,-6 C7,-6 8,4 1,7"/>`})(),
+  chalice:`<circle class="hp-i" cx="0" cy="-21" r="4"/><path class="hp-o" d="M-14,-15 H14 C14,0 8,5 0,5 C-8,5 -14,0 -14,-15Z"/><rect class="hp-i" x="-2.5" y="5" width="5" height="10"/><path class="hp-o" d="M-12,22 C-12,17 -6,15 0,15 C6,15 12,17 12,22Z"/>`,
+  shield:`<path class="hp-o" d="M0,-23 L18,-16 C18,3 11,15 0,23 C-11,15 -18,3 -18,-16Z"/><path class="hp-i" d="M-2.6,-13 h5.2 v7 h7 v5 h-7 v14 h-5.2 v-14 h-7 v-5 h7z"/>`,
+  nails:[-26,0,26].map(a=>`<g transform="rotate(${a})"><rect class="hp-i" x="-6" y="-24" width="12" height="4.5" rx="1.5"/><path class="hp-o" d="M-2.6,-19.5 h5.2 l-1,30 l-1.6,7 l-1.6,-7z"/></g>`).join(""),
+  heart:`<path class="hp-o" d="M0,22 C-21,7 -21,-10 -9,-10 C-4,-10 -1,-7 0,-4 C1,-7 4,-10 9,-10 C21,-10 21,7 0,22Z"/><path class="hp-i" d="M-1.8,-25 h3.6 v4 h4 v3.4 h-4 v6 h-3.6 v-6 h-4 v-3.4 h4z"/>`,
+  heartFlame:`<path class="hp-o" d="M0,22 C-21,7 -21,-10 -9,-10 C-4,-10 -1,-7 0,-4 C1,-7 4,-10 9,-10 C21,-10 21,7 0,22Z"/><path class="hp-i" d="M0,-7 C-5,-12 -3,-18 0,-25 C3,-18 5,-12 0,-7Z"/>`,
+  star:`<polygon class="hp-o" points="0,-23 5.8,-7.7 22,-7.1 9.3,2.9 13.6,18.6 0,9.6 -13.6,18.6 -9.3,2.9 -22,-7.1 -5.8,-7.7"/><circle class="hp-i" cx="0" cy="0" r="4"/>`,
+  swordHeart:`<g transform="translate(2,2) scale(.85)"><path class="hp-o" d="M0,22 C-21,7 -21,-10 -9,-10 C-4,-10 -1,-7 0,-4 C1,-7 4,-10 9,-10 C21,-10 21,7 0,22Z"/></g><path class="hp-c" d="M-22,-22 L16,16 M-20,-11 L-11,-20"/><path class="hp-i" d="M16,16 L22,22 L19,15Z"/>`,
+  drop:`<path class="hp-o" d="M0,-23 C9,-9 15,-1 15,7 A15,15 0 0 1 -15,7 C-15,-1 -9,-9 0,-23Z"/><path class="hp-c" d="M-7,6 C-7,12 -3,14 1,14"/>`,
+  sponge:`<path class="hp-c" d="M14,24 L-4,-6"/><ellipse class="hp-o" cx="-8" cy="-13" rx="10" ry="7.5" transform="rotate(-30 -8 -13)"/><circle class="hp-i" cx="-11" cy="-14" r="1.8"/><circle class="hp-i" cx="-5" cy="-11" r="1.6"/><circle class="hp-i" cx="-7" cy="-18" r="1.4"/>`,
+  eclipse:`<path class="hp-c" d="M0,-24 V-19 M0,19 V24 M-24,0 H-19 M19,0 H24 M-17,-17 L-13.5,-13.5 M13.5,13.5 L17,17 M-17,17 L-13.5,13.5 M13.5,-13.5 L17,-17"/><circle class="hp-i" r="15"/><circle class="hp-o" cx="4" cy="-3" r="12.5"/>`,
+  tablets:`<path class="hp-o" d="M-21,21 V-11 A9.5,9.5 0 0 1 -2,-11 V21Z"/><path class="hp-o" d="M2,21 V-11 A9.5,9.5 0 0 1 21,-11 V21Z"/><path class="hp-c" d="M-16,-5 h9 M-16,2 h9 M-16,9 h9 M7,-5 h9 M7,2 h9 M7,9 h9"/>`,
+  wounds:[[-15,-12],[15,-12],[0,1],[-8,16],[8,16]].map(([x,y])=>`<path class="hp-o" transform="translate(${x},${y}) scale(.42)" d="M0,-20 C9,-8 15,-1 15,7 A15,15 0 0 1 -15,7 C-15,-1 -9,-8 0,-20Z"/>`).join(""),
+  drops:[[-14,-14],[0,-18],[14,-12],[-18,2],[-4,-3],[11,4],[-10,16],[5,17],[19,16]].map(([x,y],i)=>`<circle class="${i%2?"hp-i":"hp-o"}" cx="${x}" cy="${y}" r="${i%3?4:5}"/>`).join(""),
+  crown:`<ellipse class="hp-c" rx="21" ry="10" style="stroke-width:3.2"/><ellipse class="hp-c" rx="17" ry="7"/>`+Array.from({length:12},(_,k)=>{const a=k/12*2*Math.PI,x=21*Math.cos(a),y=10*Math.sin(a),dx=Math.cos(a+.9)*7,dy=Math.sin(a+.9)*5-2;return `<path class="hp-o" d="M${(x-1.6).toFixed(1)},${y.toFixed(1)} L${(x+dx).toFixed(1)},${(y+dy).toFixed(1)} L${(x+1.6).toFixed(1)},${y.toFixed(1)}Z"/>`}).join(""),
+  dove:`<path class="hp-o" d="M-21,5 C-11,3 -5,-1 -1,-9 C1,-15 7,-18 11,-15 L19,-13 L13,-9 C14,1 8,11 -4,13 L-14,20 L-11,11 C-15,10 -18,8 -21,5Z"/><path class="hp-i" d="M-3,1 C-7,-9 -15,-16 -22,-19 C-20,-8 -14,-1 -3,1Z"/><circle class="hp-c" cx="9" cy="-12" r=".8"/>`,
+  grapes:`<path class="hp-c" d="M0,-24 C0,-20 2,-18 4,-17"/><path class="hp-i" d="M3,-19 C10,-25 20,-22 22,-15 C14,-13 8,-14 3,-19Z"/>`+[[-12,-10],[-4,-10],[4,-10],[12,-10],[-8,-2],[0,-2],[8,-2],[-4,6],[4,6],[0,14]].map(([x,y])=>`<circle class="hp-o" cx="${x}" cy="${y}" r="4.6"/>`).join(""),
+  scourge:`<rect class="hp-o" x="-3.5" y="-25" width="7" height="16" rx="2.5"/><path class="hp-c" d="M0,-9 C-8,-1 -12,8 -15,20 M0,-9 C0,3 0,12 0,22 M0,-9 C8,-1 12,8 15,20"/><circle class="hp-i" cx="-11" cy="6" r="2.6"/><circle class="hp-i" cx="-15" cy="20" r="2.6"/><circle class="hp-i" cx="0" cy="8" r="2.6"/><circle class="hp-i" cx="0" cy="22" r="2.6"/><circle class="hp-i" cx="11" cy="6" r="2.6"/><circle class="hp-i" cx="15" cy="20" r="2.6"/>`,
+  crossTilt:`<g transform="rotate(-28)"><path class="hp-o" d="M-3.6,-25 h7.2 v11 h12 v7 h-12 v31 h-7.2 v-31 h-12 v-7 h12z"/></g>`,
+  lanceHeart:`<g transform="translate(-3,3) scale(.82)"><path class="hp-o" d="M0,22 C-21,7 -21,-10 -9,-10 C-4,-10 -1,-7 0,-4 C1,-7 4,-10 9,-10 C21,-10 21,7 0,22Z"/></g><path class="hp-c" d="M24,-24 L-4,4"/><path class="hp-i" d="M-4,4 L-10,14 L-1,8Z"/><circle class="hp-i" cx="-6" cy="16" r="2"/>`
+};
+const BD_MOTIF={one:["chalice","shield","nails","heart","star","swordHeart","drop","sponge","eclipse","tablets","wounds","drops","crown","dove","grapes"],
+  twelve:["drop","chalice","scourge","crown","crossTilt","nails","lanceHeart"]};
+// the rows of today's prayers, in order: [opening], each prayer (Our Father, Hail Mary, the prayer), [closing]
+function bdSteps(){const D=PRAYERS[kind],out=[];
+  if(D.opening)out.push({seq:["op"]});
+  D.prayers.forEach((_,k)=>out.push({seq:["of","hm","p"+k],k}));
+  if(D.closing)out.push({seq:["cl"]});return out}
+const BEAD_KEY=LS_KEY+"-beads";
+let bdState={day:"",c:{}};try{bdState=JSON.parse(localStorage.getItem(BEAD_KEY)||"null")||bdState}catch(e){}
+function bdCounts(){const d=todayKey();if(bdState.day!==d)bdState={day:d,c:{}};const c=current(),k=kind+":"+(c?c.id:"x");return bdState.c[k]||(bdState.c[k]={})}
+function bdSave(){try{localStorage.setItem(BEAD_KEY,JSON.stringify(bdState))}catch(e){}}
+function rowLen(st){const s=bdSteps()[st];return s?s.seq.length:0}
+function rowFull(st){return (bdCounts()[st]||0)>=rowLen(st)&&rowLen(st)>0}
+function curStep(){const n=bdSteps().length;for(let i=0;i<n;i++)if(!rowFull(i))return i;return -1}
+function bdIcon(code){
+  if(code==="op")return BD_ICON.heart;if(code==="cl")return BD_ICON.heartFlame;
+  if(code[0]==="p"&&code!=="op")return BD_ICON[BD_MOTIF[kind][+code.slice(1)]];return BD_ICON[code];
+}
+function bdLabel(code,full){const D=(lang==="la"?PRAYERS_LA:PRAYERS)[kind];
+  if(code==="of")return T("Our Father","Pater Noster");if(code==="hm")return T("Hail Mary","Ave Maria");
+  if(code==="op")return D.openingTitle;if(code==="cl")return D.closingTitle;
+  const t=D.prayers[+code.slice(1)].title;return full?t:t.split(" - ")[0].split(" – ")[0]}
+function bdRow(st){
+  const seq=bdSteps()[st].seq,c=bdCounts()[st]||0,full=c>=seq.length,cs=curStep();
+  return `<div class="bd-row" data-step="${st}" role="group" aria-label="${T("Prayers said","Orationes dictae")}: ${c} / ${seq.length}">`+seq.map((code,i)=>{
+    const cls=i<c?(full?"on gold":"on"):(st===cs&&i===c?"next":"");
+    return `<button type="button" class="bd-btn ${cls}" data-i="${i}" aria-label="${esc(bdLabel(code))}${i<c?T(", prayed",", dicta"):""}"><svg viewBox="-26 -26 52 52" aria-hidden="true">${bdIcon(code)}</svg></button>`}).join("")+`</div>`;
+}
+function nextBox(st){
+  const P=lang==="la"?PRAYERS_LA:PRAYERS,D=P[kind],seq=bdSteps()[st].seq,i=bdCounts()[st]||0,code=seq[i];
+  let body;
+  if(code==="of")body=`<p>${esc(P.ourFather)}</p>`;else if(code==="hm")body=`<p>${esc(P.hailMary)}</p>`;
+  else if(code==="op")body=para(D.opening);else if(code==="cl")body=para(D.closing);
+  else body=para(D.prayers[+code.slice(1)].text);
+  const first=st===0&&i===0;
+  return `<div class="next-prayer" aria-live="polite"><span class="np-label">${T("Next","Proxime")} · ${esc(bdLabel(code,true))}<span class="np-hint" aria-hidden="true">‹ ${T("swipe","trahe")} ›</span></span>${body}
+    <div class="np-nav"><button type="button" data-nav="-1"${first?" disabled":""}>‹ ${T("Back","Retro")}</button><button type="button" data-nav="1">${T("Prayed","Dicta")} ›</button></div></div>`;
+}
+// change one row's count, redraw, and when a row is finished move on to the next prayer
+function setRow(st,n){
+  const cnt=bdCounts(),before=cnt[st]||0,len=rowLen(st);n=Math.max(0,Math.min(len,n));if(n===before)return;
+  cnt[st]=n;bdSave();
+  const sh=$("prayOverlay").querySelector(".sheet"),y=sh.scrollTop,open=[...$("prayBody").querySelectorAll("details")].map(d=>d.open);
+  drawPrayers();[...$("prayBody").querySelectorAll("details")].forEach((d,i)=>{if(i<open.length)d.open=open[i]});sh.scrollTop=y;
+  const row=$("prayBody").querySelector(`.bd-row[data-step="${st}"]`);
+  if(n>before&&row&&row.children[n-1])row.children[n-1].classList.add("pop");
+  try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
+  if(n===len&&before<len){
+    const cur=$("prayBody").querySelector(`details[data-step="${st}"]`),nxt=$("prayBody").querySelector(`details[data-step="${st+1}"]`);
+    if(row)[...row.children].forEach((b,j)=>{b.classList.add("pop");b.querySelector("svg").style.animationDelay=(j*60)+"ms"});
+    if(curStep()<0){allPrayed();return}
+    setTimeout(()=>{if(cur)cur.open=false;if(nxt){nxt.open=true;sh.scrollTop+=nxt.getBoundingClientRect().top-sh.getBoundingClientRect().top-sh.querySelector(".sheet-head").offsetHeight-4}},450);
+  }
+}
+function allPrayed(){
+  const c=current();
+  if(c){const t=todayIdx(c);if(t>=0&&t<total(c)&&!c.prayed[t]){markToday(c);redrawKeepingPlace();return}}
+  toast(T("All the prayers are prayed. Thanks be to God.","Omnes orationes dictae sunt. Deo gratias."));
+}
+function stepBead(dir){
+  const steps=bdSteps(),cnt=bdCounts();let st=curStep();
+  if(st<0){if(dir>0)return;st=steps.length-1}
+  let n=cnt[st]||0;
+  if(dir<0&&n===0){if(st===0)return;st--;n=cnt[st]||0;   // back across into the previous prayer
+    const d=$("prayBody").querySelector(`details[data-step="${st}"]`),c2=$("prayBody").querySelector(`details[data-step="${st+1}"]`);if(d)d.open=true;if(c2)c2.open=false}
+  setRow(st,n+dir);
+}
+$("prayBody").addEventListener("click",e=>{
+  const nav=e.target.closest("[data-nav]");if(nav){stepBead(+nav.dataset.nav);return}
+  const b=e.target.closest(".bd-btn");if(!b)return;e.preventDefault();
+  const row=b.closest(".bd-row"),st=+row.dataset.step,c=bdCounts()[st]||0,i=+b.dataset.i;
+  setRow(st,i===c-1?c-1:Math.min(rowLen(st),c+1));   // tap the newest lit icon to take it back; any other icon adds the next one
+});
+let swipe=null;
+$("prayBody").addEventListener("touchstart",e=>{const box=e.target.closest(".next-prayer");if(!box||e.touches.length!==1||e.target.closest("button"))return;
+  swipe={box,x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,horiz:null}},{passive:true});
+$("prayBody").addEventListener("touchmove",e=>{if(!swipe)return;const t=e.touches[0],dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;
+  if(swipe.horiz===null&&(Math.abs(dx)>8||Math.abs(dy)>8))swipe.horiz=Math.abs(dx)>Math.abs(dy);
+  if(swipe.horiz){swipe.dx=dx;swipe.box.style.transition="none";swipe.box.style.transform=`translateX(${dx*.5}px)`;swipe.box.style.opacity=String(1-Math.min(.5,Math.abs(dx)/400))}},{passive:true});
+function endSwipe(){if(!swipe)return;const {box,dx,horiz}=swipe;swipe=null;
+  box.style.transition="transform .2s,opacity .2s";box.style.transform="";box.style.opacity="";
+  if(horiz&&Math.abs(dx)>=50)stepBead(dx<0?1:-1)}
+$("prayBody").addEventListener("touchend",endSwipe);
+$("prayBody").addEventListener("touchcancel",()=>{if(swipe){swipe.box.style.transform="";swipe.box.style.opacity="";swipe=null}});
+
 /* Today's progress through the prayers: opening a prayer turns every prayer before it crimson.
    Kept per devotion for today only, so it starts fresh each new day. */
 const PROG_KEY=LS_KEY+"-progress";
@@ -1169,7 +1308,7 @@ function reachedStep(){const p=getProgress(),c=current();return (p[kind]&&(!c||p
 function setReached(st){const p=getProgress(),c=current();if(st<=reachedStep())return;p[kind]={step:st,cid:c?c.id:null};try{localStorage.setItem(PROG_KEY,JSON.stringify(p))}catch(e){}}
 function applyProgress(){
   const c=current(),t=c?todayIdx(c):-1,allDone=!!(c&&c.prayed[t]),r=reachedStep();
-  $("prayBody").querySelectorAll("details.psec[data-step]").forEach(d=>d.classList.toggle("done",allDone||+d.dataset.step<r));
+  $("prayBody").querySelectorAll("details.psec[data-step]").forEach(d=>d.classList.toggle("done",allDone||+d.dataset.step<r||rowFull(+d.dataset.step)));
 }
 $("prayBody").addEventListener("click",e=>{
   const sm=e.target.closest("summary");if(!sm)return;const d=sm.parentElement;
