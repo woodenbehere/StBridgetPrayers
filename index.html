@@ -429,7 +429,7 @@ svg.shroud{display:block;width:100%;height:auto;margin:0 auto;cursor:pointer}
     </div>
   </div>
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v10</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=St%20Bridget%20Prayers" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v11</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=St%20Bridget%20Prayers" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -1165,12 +1165,12 @@ function drawPrayers(){
   if(c&&c.intention)h+=`<div class="pray-intent"><span class="label">${T("Praying for","Pro intentione")}</span><p>${esc(c.intention)}</p></div>`;
   h+=sec("✝",esc(D.introTitle),para(D.intro),false,"c");
   let step=0;
-  const cs=curStep(),hint=`<p class="rub">${T("Tap each icon as you pray, or swipe the box below the icons: left for the next prayer, right to go back.","Singula signa tange dum oras, vel arcam sub signis trahe: sinistrorsum ad proximam orationem, dextrorsum retro.")}</p>`;
+  const cs=curStep();
   const rowBody=(st,staticHtml,rub)=>(rub?`<p class="rub">${esc(rub)}</p>`:"")+bdRow(st)+(st===cs?`<div class="next-slot">${nextBox(st)}</div>`:staticHtml);
-  if(D.opening)h+=sec("✝",esc(D.openingTitle),(step===0?hint:"")+rowBody(step,para(D.opening)),false,"c",null,step++);
+  if(D.opening)h+=sec("✝",esc(D.openingTitle),rowBody(step,para(D.opening)),false,"c",null,step++);
   D.prayers.forEach((p,k)=>{
     const stat=`${sub(T("Our Father","Pater Noster"),P.ourFather)}${sub(T("Hail Mary","Ave Maria"),P.hailMary)}<div style="height:10px"></div>${para(p.text)}`;
-    h+=sec(k+1,esc(p.title),(step===0?hint:"")+rowBody(step,stat),false,"",k,step++);
+    h+=sec(k+1,esc(p.title),rowBody(step,stat),false,"",k,step++);
   });
   if(D.closing)h+=sec("✝",esc(D.closingTitle),rowBody(step,para(D.closing)),false,"c",null,step++);
   h+=sec("★",esc(D.promisesTitle),(D.promisesIntro?`<p>${esc(D.promisesIntro)}</p>`:"")+`<ol class="promises">${D.promises.map(t=>`<li><span>${esc(t)}</span></li>`).join("")}</ol>`+(D.promisesNote?`<p class="pnote">${esc(D.promisesNote)}</p>`:""),false,"c");
