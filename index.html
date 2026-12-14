@@ -194,6 +194,7 @@ svg.crown{display:block;width:100%;max-width:420px;margin:0 auto;height:auto;ove
 .pray-intent{background:var(--blue-soft);border-radius:12px;padding:12px 14px;margin-bottom:12px}
 .pray-intent p{margin:4px 0 0;font-family:var(--f-body);font-style:italic;font-size:calc(20px * var(--ps));line-height:1.3;white-space:pre-wrap;overflow-wrap:anywhere}
 .pray-sub{margin:0 0 12px}
+#prayOverlay .sheet{height:92%}
 details.psec{border-top:1px solid var(--line)}
 details.psec:last-of-type{border-bottom:1px solid var(--line)}
 summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer;font-family:var(--f-body);font-size:calc(20px * var(--ps,1));font-weight:600;line-height:1.25;padding:6px 0}
@@ -429,7 +430,7 @@ svg.shroud{display:block;width:100%;height:auto;margin:0 auto;cursor:pointer}
     </div>
   </div>
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v15</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=St%20Bridget%20Prayers" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v16</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=St%20Bridget%20Prayers" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -1182,9 +1183,9 @@ function drawPrayers(){
     else if(t<tot)act=`<button class="btn" disabled style="width:100%">${T("Today is marked. God bless you.","Hodie notatum est. Deus te benedicat.")}</button>`;
     else{const m=missedList(c);if(m.length)act=`<button class="btn primary" id="sheetMakeUp" data-i="${m[0]}" style="width:100%">${T(`Mark ${dayName(c,m[0])} as made up`,`Dies ${m[0]+1} suppletus · nota`)}</button>`}}
   else act=`<button class="btn primary" id="sheetBegin" style="width:100%">${T("Begin this devotion","Hanc devotionem incipe")}</button>`;
-  h+=`<div style="margin-top:18px">${act}</div>`;
+  h+=`<div id="doneSlot" style="margin-top:18px">${act}</div>`;
   h+=`<p style="margin-top:14px"><a href="${esc(SOURCE_URL[kind])}" target="_blank" rel="noopener" style="font-family:var(--f-ui);font-size:14px;color:var(--blue);font-weight:500">${T("Source: The Work of God","Fons: The Work of God")} ↗</a></p>`;
-  $("prayBody").innerHTML=h;
+  $("prayBody").innerHTML=h+`<div id="praySpacer" aria-hidden="true"></div>`;
   applyProgress();
 }
 /* ---------- icon rows and the swipe box ----------
@@ -1326,7 +1327,23 @@ function redrawKeepingPlace(){
   const sh=$("prayOverlay").querySelector(".sheet"),y=sh.scrollTop,open=[...$("prayBody").querySelectorAll("details")].map(d=>d.open);
   drawPrayers();[...$("prayBody").querySelectorAll("details")].forEach((d,i)=>{if(i<open.length)d.open=open[i]});sh.scrollTop=y;
 }
-function openPrayers(){drawPrayers();show("prayOverlay");$("prayOverlay").querySelector(".sheet").scrollTop=0}
+function openPrayers(){drawPrayers();show("prayOverlay");$("prayOverlay").querySelector(".sheet").scrollTop=0;resumePlace()}
+/* Pick up where I left off: when today's prayers are partly said, open the section holding the
+   next-prayer box and jump straight to it (just under the sticky header). With every prayer said but
+   today not yet marked, jump to the mark button. Not started, or already finished today: stay at the top. */
+function resumePlace(){
+  const c=current();if(c){const t=todayIdx(c);if(c.prayed[t])return}
+  if(!Object.values(bdCounts()).some(n=>n>0))return;
+  const body=$("prayBody"),sh=$("prayOverlay").querySelector(".sheet"),slot=body.querySelector(".next-slot");
+  let t;
+  if(slot){const sec=slot.closest("details.psec");if(sec)sec.open=true;t=slot.closest("li")||sec}else t=$("doneSlot");
+  if(!t)return;
+  requestAnimationFrame(()=>{
+    const top=Math.max(0,sh.scrollTop+t.getBoundingClientRect().top-sh.getBoundingClientRect().top-sh.querySelector(".sheet-head").offsetHeight-4);
+    const sp=$("praySpacer");for(let k=0;k<3;k++){const room=sh.scrollHeight-sp.offsetHeight-sh.clientHeight;sp.style.height=Math.max(0,top-room)+"px"}
+    sh.scrollTop=top;
+  });
+}
 $("prayBtn").onclick=openPrayers;
 $("prayClose").onclick=()=>hide("prayOverlay");
 // text size for the prayers (a / A), remembered between visits
