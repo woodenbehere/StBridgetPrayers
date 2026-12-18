@@ -194,7 +194,9 @@ svg.crown{display:block;width:100%;max-width:420px;margin:0 auto;height:auto;ove
 .pray-intent{background:var(--blue-soft);border-radius:12px;padding:12px 14px;margin-bottom:12px}
 .pray-intent p{margin:4px 0 0;font-family:var(--f-body);font-style:italic;font-size:calc(20px * var(--ps));line-height:1.3;white-space:pre-wrap;overflow-wrap:anywhere}
 .pray-sub{margin:0 0 12px}
-#prayOverlay .sheet{height:92%}
+/* the prayers fill the whole screen */
+#prayOverlay .sheet{height:100%;max-height:100%;max-width:none;border-radius:0;box-shadow:none}
+#prayOverlay .prayer{max-width:none}
 details.psec{border-top:1px solid var(--line)}
 details.psec:last-of-type{border-bottom:1px solid var(--line)}
 summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer;font-family:var(--f-body);font-size:calc(20px * var(--ps,1));font-weight:600;line-height:1.25;padding:6px 0}
@@ -430,7 +432,7 @@ svg.shroud{display:block;width:100%;height:auto;margin:0 auto;cursor:pointer}
     </div>
   </div>
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v20</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=St%20Bridget%20Prayers" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v21</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=St%20Bridget%20Prayers" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -1279,7 +1281,8 @@ function stepBead(dir){
   if(st<0){if(dir>0)return;st=steps.length-1}
   let n=cnt[st]||0;
   if(dir<0&&n===0){if(st===0)return;st--;n=cnt[st]||0;   // back across into the previous prayer
-    const d=$("prayBody").querySelector(`details[data-step="${st}"]`),c2=$("prayBody").querySelector(`details[data-step="${st+1}"]`);if(d)d.open=true;if(c2)c2.open=false}
+    const d=$("prayBody").querySelector(`details[data-step="${st}"]`),c2=$("prayBody").querySelector(`details[data-step="${st+1}"]`);if(d)d.open=true;if(c2)c2.open=false;
+    setRow(st,n+dir);alignTo($("prayBody").querySelector(`details[data-step="${st}"]`));return}
   setRow(st,n+dir);
 }
 $("prayBody").addEventListener("click",e=>{
@@ -1299,6 +1302,7 @@ function endSwipe(){if(!swipe)return;const {box,dx,horiz}=swipe;swipe=null;
   if(horiz&&Math.abs(dx)>=50)stepBead(dx<0?1:-1)}
 $("prayBody").addEventListener("touchend",endSwipe);
 function padStep(dir){   // controller: same as a swipe; at the end, the mark-today button
+  if(padReveal())return;   // first press opens the prayer you're on, so you can see it before counting it
   if(dir>0&&curStep()<0){const f=$("prayBody").querySelector("#sheetMark");if(f&&!f.disabled)f.click();return}
   stepBead(dir)}
 /* Game controller (PlayStation DualSense over Bluetooth, or any standard pad): ✕ = Amen, on to the next prayer
@@ -1320,7 +1324,7 @@ function padStep(dir){   // controller: same as a swipe; at the end, the mark-to
   function act(dir){
     if(document.hidden||typing())return;
     const el=document.elementFromPoint(innerWidth/2,innerHeight/2),top=el&&el.closest(".overlay,.lock");
-    if(!top)return;
+    if(!top){if(dir>0&&$("lockScreen").hidden&&$("prayOverlay").hidden){openPrayers();padReveal()}return}
     if(top.id!=="prayOverlay"){if(dir>0){const ok=top.querySelector("#badgeOk,#achNewDone,#celebDone");if(ok)ok.click()}return}
     padStep(dir);
   }
@@ -1395,12 +1399,23 @@ function resumePlace(){
   const body=$("prayBody"),sh=$("prayOverlay").querySelector(".sheet"),slot=body.querySelector(".next-slot");
   let t;
   if(slot){const sec=slot.closest("details.psec");if(sec)sec.open=true;t=slot.closest("li")||sec}else t=$("doneSlot");
-  if(!t)return;
+  alignTo(t);
+}
+// put t just under the sticky header (growing the bottom spacer if t is near the end)
+function alignTo(t){
+  if(!t)return;const sh=$("prayOverlay").querySelector(".sheet");
   requestAnimationFrame(()=>{
     const top=Math.max(0,sh.scrollTop+t.getBoundingClientRect().top-sh.getBoundingClientRect().top-sh.querySelector(".sheet-head").offsetHeight-4);
     const sp=$("praySpacer");for(let k=0;k<3;k++){const room=sh.scrollHeight-sp.offsetHeight-sh.clientHeight;sp.style.height=Math.max(0,top-room)+"px"}
     sh.scrollTop=top;
   });
+}
+// controller: if the prayer you're on is folded shut, open it and bring it to the top (true = it was shut)
+function padReveal(){
+  const slot=$("prayBody").querySelector(".next-slot"),sec=slot&&slot.closest("details.psec");
+  if(!sec||sec.open)return false;
+  $("prayBody").querySelectorAll("details.psec[open]").forEach(d=>{if(d!==sec)d.open=false});
+  sec.open=true;alignTo(sec);return true;
 }
 $("prayBtn").onclick=openPrayers;
 $("prayClose").onclick=()=>hide("prayOverlay");
