@@ -1,0 +1,45 @@
+/* Rose petals, toast and celebration */
+.petal-fall {
+  position: fixed;
+  top: -30px;
+  width: 13px;
+  height: 17px;
+  border-radius: 70% 0 70% 0;
+  background: var(--crimson);
+  opacity: 0.9;
+  z-index: 60;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  to {
+    transform: translate(var(--dx), 110vh) rotate(var(--rot));
+    opacity: 0.2;
+  }
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--f-ui);
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 99px;
+  z-index: 70;
+  max-width: calc(100% - 32px);
+  text-align: center;
+}
+.celeb {
+  text-align: center;
+  padding-top: 26px;
+}
+.celeb h3 {
+  font-size: 28px;
+  margin-top: 10px;
+}
+.celeb p {
+  font-size: 18px;
+}

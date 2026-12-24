@@ -1,0 +1,170 @@
+/* The Shroud button and pop-up */
+/* Shroud button + pop-up (the cloth itself stays linen-colored in light and dark mode) */
+.shroud-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 62px;
+  border-radius: 14px;
+  border: 1px solid #cdb894;
+  background: linear-gradient(180deg, #f3e8d2, #e8d8b8);
+  color: #4f3a1c;
+  padding: 10px 16px;
+  text-align: left;
+  box-shadow: var(--shadow);
+}
+.shroud-btn b {
+  display: block;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+}
+.shroud-btn small {
+  display: block;
+  font-family: var(--f-ui);
+  font-size: 12.5px;
+  color: #7a5f38;
+}
+.shroud-btn .go {
+  margin-left: auto;
+  font-family: var(--f-ui);
+  font-size: 20px;
+  color: #8a6a40;
+}
+.sh-count {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 2px 0 4px;
+}
+.sh-count b {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 28px;
+}
+.sh-count span {
+  font-family: var(--f-ui);
+  font-size: 14px;
+  color: var(--muted);
+}
+.sh-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bead);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.sh-bar i {
+  display: block;
+  height: 100%;
+  background: var(--crimson);
+}
+.sh-frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: auto;
+  max-height: 64vh;
+  background: #e9dcc2;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y pinch-zoom;
+  border: 1px solid #cdb894;
+}
+@media (min-width: 760px) {
+  .sh-frame {
+    max-height: 70vh;
+  }
+}
+svg.shroud {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  cursor: pointer;
+}
+.sh-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 0;
+  flex-wrap: wrap;
+}
+.sh-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-family: var(--f-ui);
+  font-size: 12px;
+  color: var(--muted);
+}
+.sh-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sh-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.zoom-btns {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.zoom-btns button {
+  width: 44px;
+  height: 40px;
+  border: none;
+  background: none;
+  font-family: var(--f-ui);
+  font-size: 20px;
+  color: var(--ink);
+}
+.zoom-btns button + button {
+  border-left: 1px solid var(--line);
+}
+.zoom-btns button:disabled {
+  opacity: 0.35;
+}
+.sh-info {
+  margin-top: 12px;
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 12px 14px;
+  min-height: 64px;
+}
+.sh-info h4 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 18px;
+}
+.sh-info p {
+  margin: 4px 0 0;
+  font-size: 16.5px;
+  line-height: 1.45;
+}
+.sh-info .btn {
+  margin-top: 10px;
+  width: 100%;
+  min-height: 46px;
+}
+.dots-today {
+  animation: shglow 2.2s ease-in-out 3;
+}
+@keyframes shglow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 1px rgba(224, 160, 40, 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 5px rgba(224, 160, 40, 1));
+  }
+}

@@ -2,6 +2,10 @@
 
 Newest first. Each version matches the footer and the cache name in sw.js.
 
+## v23 — 2026-12-24
+
+- Added the Code Compendium at `compendium/`: 17 chapters, every file explained, 11 live examples, screenshots with sample history, and a list of problems found (not yet fixed). The app's service worker now leaves `compendium/` alone; the app itself is otherwise unchanged.
+
 ## v22 — 2026-12-24
 
 - The code is now organised into small files under `src/` (35 script files, 11 stylesheets) with a build, code map, lint, smoke test and a GitHub check. The built app is identical to v21 apart from the version number.

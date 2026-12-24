@@ -4,6 +4,8 @@ The Prayers of St. Bridget of Sweden for the phone: the **one-year devotion** (t
 
 Use it: https://woodenbehere.github.io/StBridgetPrayers/
 
+Code Compendium (every line of the code explained, with live examples): https://woodenbehere.github.io/StBridgetPrayers/compendium/
+
 Prayer texts: [theworkofgod.org](https://www.theworkofgod.org/Devotns/bridget.htm).
 
 Jacoby / Parden Web Apps 2026
