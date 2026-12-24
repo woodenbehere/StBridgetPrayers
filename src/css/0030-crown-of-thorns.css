@@ -1,0 +1,306 @@
+/* The crown of thorns and month rings */
+/* hero */
+.hero {
+  background: var(--paper);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 14px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.years {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 2px 4px;
+  scrollbar-width: none;
+}
+.years::-webkit-scrollbar {
+  display: none;
+}
+.years button {
+  flex: none;
+  min-width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-family: var(--f-ui);
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 8px;
+}
+.years button i {
+  display: block;
+  width: 30px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--bead);
+  overflow: hidden;
+}
+.years button i b {
+  display: block;
+  height: 100%;
+  background: var(--crimson);
+}
+.years button.sel {
+  border-color: var(--crimson);
+  background: var(--crimson);
+  color: #fff;
+}
+.years button.sel i {
+  background: rgba(255, 255, 255, 0.35);
+}
+.years button.sel i b {
+  background: #fff;
+}
+.years button.cur:not(.sel) {
+  border-color: var(--gold);
+}
+svg.crown {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  height: auto;
+  overflow: visible;
+  touch-action: manipulation;
+}
+.thorn-a,
+.thorn-b {
+  fill: none;
+  stroke: var(--thorn);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.thorn-b {
+  stroke-width: 1.8;
+  opacity: 0.8;
+}
+.spike {
+  fill: var(--thorn);
+}
+.cross-gold {
+  fill: var(--gold);
+}
+.cross-line {
+  stroke: var(--gold-ink);
+  stroke-opacity: 0.35;
+  stroke-width: 1;
+}
+.bead {
+  cursor: pointer;
+  outline: none;
+}
+.bead .hit {
+  fill: transparent;
+}
+.bead .ring {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2.2;
+  opacity: 0;
+}
+.bead.today .ring {
+  opacity: 1;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+.bead:focus-visible .ring {
+  opacity: 1;
+  stroke-dasharray: 3 3;
+}
+.bead .b {
+  fill: var(--bead);
+  stroke: var(--bead-edge);
+  stroke-width: 1.2;
+  transition:
+    fill 0.6s ease,
+    stroke 0.6s ease;
+}
+.bead.future .b {
+  opacity: 0.65;
+}
+.bead.missed .b {
+  fill: transparent;
+  stroke-dasharray: 2 2.4;
+  stroke: var(--crimson-light);
+  opacity: 0.85;
+}
+.bead.done .b {
+  fill: var(--crimson);
+  stroke: var(--crimson-deep);
+}
+.bead.done .drop {
+  opacity: 1;
+}
+.bead .drop {
+  fill: var(--gold);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.bead.done.made .b {
+  stroke: var(--gold);
+  stroke-width: 1.6;
+  stroke-dasharray: 2.5 1.8;
+}
+.bead.done .gl {
+  filter: drop-shadow(0 0 4px var(--glow));
+}
+.bead.done.just .gl {
+  animation: glow 1.8s ease-out;
+}
+.dnum {
+  font-family: var(--f-ui);
+  font-size: 9.5px;
+  fill: var(--muted);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.dnum.today {
+  fill: var(--blue);
+  font-weight: 600;
+  font-size: 11px;
+}
+.c-small {
+  font-family: var(--f-ui);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: var(--muted);
+  text-anchor: middle;
+}
+.c-big {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 38px;
+  fill: var(--ink);
+  text-anchor: middle;
+}
+.c-cap {
+  font-family: var(--f-body);
+  font-style: italic;
+  font-size: 15px;
+  fill: var(--crimson);
+  text-anchor: middle;
+}
+.refl-star {
+  fill: var(--gold);
+  stroke: var(--gold-ink);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    stroke-opacity: 0.25;
+  }
+  50% {
+    stroke-opacity: 1;
+  }
+}
+@keyframes glow {
+  0% {
+    filter: drop-shadow(0 0 0 var(--glow));
+  }
+  35% {
+    filter: drop-shadow(0 0 14px var(--glow));
+  }
+  100% {
+    filter: drop-shadow(0 0 4px var(--glow));
+  }
+}
+
+.months {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.months button {
+  border: 1px solid transparent;
+  background: none;
+  border-radius: 12px;
+  padding: 4px 0 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  min-height: 58px;
+  font-family: var(--f-ui);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.months button svg {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+.months .mr-bg {
+  fill: none;
+  stroke: var(--bead);
+  stroke-width: 4;
+}
+.months .mr-fg {
+  fill: none;
+  stroke: var(--crimson);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+.months .mr-dot {
+  fill: var(--gold);
+}
+.months button.sel {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 600;
+}
+.months button.cur {
+  color: var(--ink);
+  font-weight: 600;
+}
+.hero-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  font-family: var(--f-ui);
+  font-size: 12px;
+  color: var(--muted);
+}
+.hero-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.hero-legend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1.4px solid var(--bead-edge);
+  background: var(--bead);
+}
+.hero-legend i.d {
+  background: var(--crimson);
+  border-color: var(--crimson-deep);
+}
+.hero-legend i.m {
+  background: var(--crimson);
+  border: 1.6px dashed var(--gold);
+}
+.hero-legend i.x {
+  background: transparent;
+  border: 1.4px dashed var(--crimson-light);
+}
+.hero-legend i.t {
+  background: var(--bead);
+  border: 2px solid var(--blue);
+}

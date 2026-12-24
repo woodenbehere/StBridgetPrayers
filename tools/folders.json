@@ -1,0 +1,12 @@
+{
+  "data": "Prayer texts in English and Latin, and the links to where they come from",
+  "core": "Devotion settings, the saved state, and the date and count helpers everything else uses",
+  "crown": "The crown of thorns on the main screen and the month rings / year tabs under it",
+  "home": "The main screen's cards: stats, intention, missed-days note, history, the devotion switch and render()",
+  "days": "Tapping a day: marking, making up, unmarking, reflections, and starting a new devotion",
+  "prayers": "Today's Prayers sheet: sections, icon rows, swiping, game controller, crimson progress, resume, text size and Latin",
+  "shroud": "The Shroud pop-up with its 5,475 marks",
+  "achievements": "The 39 achievements, how they're earned, and their medals",
+  "ui": "Shared pop-ups, toasts, rose petals and the celebration",
+  "app": "Theme, backup, intentions journal, install, PIN lock and start-up"
+}

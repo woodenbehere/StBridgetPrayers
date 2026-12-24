@@ -1,0 +1,100 @@
+/* Devotion switch and intention card */
+/* devotion switch */
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.seg button {
+  min-height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  font-family: var(--f-ui);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.2;
+  padding: 6px 8px;
+}
+.seg button small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+.seg button[aria-pressed='true'] {
+  background: var(--crimson);
+  color: #fff;
+}
+
+.intent {
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.label {
+  font-family: var(--f-ui);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+.intent-text {
+  font-family: var(--f-body);
+  font-size: 22px;
+  line-height: 1.3;
+  font-style: italic;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.intent-text.empty {
+  color: var(--muted);
+}
+.intent-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.meta {
+  font-family: var(--f-ui);
+  font-size: 13px;
+  color: var(--muted);
+}
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 96px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  padding: 10px 12px;
+}
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--blue);
+  font-family: var(--f-ui);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 2px;
+  min-height: 40px;
+}
