@@ -73,4 +73,4 @@ Close the sheet partway through, even by closing the app, and open it again: [[r
 
 ## The button at the end
 
-It says what's left: **I prayed today · mark it**, *Today is marked. God bless you.*, **Mark Day 18 as made up** after the calendar has ended, or **Begin this devotion**.
+It says what's left: **I prayed today · mark it**, *Today is marked. God bless you.*, **Mark Day 18 as made up** after the calendar has ended (finishing every icon does the same), or **Begin this devotion**.

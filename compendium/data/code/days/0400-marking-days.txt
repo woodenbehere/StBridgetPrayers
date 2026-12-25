@@ -28,10 +28,20 @@ function afterMark(c, i) {
   }
   return false;
 }
+// mark a missed day as made up, prayed now; returns whether afterMark celebrated
+function makeUp(c, i) {
+  c.prayed[i] = new Date().toISOString();
+  c.madeUp = c.madeUp || {};
+  c.madeUp[i] = true;
+  return afterMark(c, i);
+}
 function markToday(c) {
   const t = todayIdx(c);
   if (t < 0 || t >= total(c) || c.prayed[t]) return;
   c.prayed[t] = new Date().toISOString();
+  // when today's prayers were begun (the first icon tapped), for Morning Offering
+  const b = bdBegun(c);
+  if (b) (c.begun = c.begun || {})[t] = b;
   const L = locate(c, t);
   view.y = L.y;
   view.m = L.m;
@@ -85,11 +95,8 @@ $('missNo').onclick = () => hide('missOverlay');
 $('missYes').onclick = () => {
   const c = current();
   if (!c) return;
-  c.prayed[popupI] = new Date().toISOString();
-  c.madeUp = c.madeUp || {};
-  c.madeUp[popupI] = true;
   hide('missOverlay');
-  if (!afterMark(c, popupI)) toast(`${dayName(c, popupI)} marked as made up`);
+  if (!makeUp(c, popupI)) toast(`${dayName(c, popupI)} marked as made up`);
 };
 $('dayKeep').onclick = () => hide('dayOverlay');
 $('dayUnmark').onclick = () => {
@@ -102,6 +109,7 @@ $('dayUnmark').onclick = () => {
   if (c && popupI !== null) {
     delete c.prayed[popupI];
     if (c.madeUp) delete c.madeUp[popupI];
+    if (c.begun) delete c.begun[popupI];
     c.completedAt = null;
     save();
     render();

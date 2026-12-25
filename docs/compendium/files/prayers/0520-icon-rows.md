@@ -20,6 +20,9 @@ See [[the-prayers-sheet]].
 @@ rowLen
 **`rowLen`**, **`rowFull`** and **`curStep()`**: a step's number of icons, whether it's all lit, and the first step that isn't, the one you're on (or −1 when every step is done).
 
+@@ bdBegun
+**`bdBegun(c)`**: when the first icon of today was tapped for this devotion, kept with today's taps (set in [[setRow]]). [[markToday]] stores it with the day, so Morning Offering can go by when the prayers were begun rather than when the day was marked.
+
 @@ bdIcon
 **`bdIcon(code)`**: the picture for a code: the heart for the opening prayer, the heart with a flame for the Conclusion, the prayer's own picture from [[BD_MOTIF]], or the praying hands and the rose.
 

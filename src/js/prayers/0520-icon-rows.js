@@ -20,6 +20,11 @@ function bdCounts() {
     k = kind + ':' + (c ? c.id : 'x');
   return bdState.c[k] || (bdState.c[k] = {});
 }
+// when the first icon of today was tapped, for this devotion (kept with today's taps)
+function bdBegun(c) {
+  const t = bdState.t;
+  return bdState.day === todayKey() && t ? t[kind + ':' + c.id] || null : null;
+}
 function bdSave() {
   try {
     localStorage.setItem(BEAD_KEY, JSON.stringify(bdState));
@@ -40,7 +45,7 @@ function curStep() {
 function bdIcon(code) {
   if (code === 'op') return BD_ICON.heart;
   if (code === 'cl') return BD_ICON.heartFlame;
-  if (code[0] === 'p' && code !== 'op') return BD_ICON[BD_MOTIF[kind][+code.slice(1)]];
+  if (code[0] === 'p') return BD_ICON[BD_MOTIF[kind][+code.slice(1)]];
   return BD_ICON[code];
 }
 function bdLabel(code, full) {

@@ -13,7 +13,7 @@ Everything the app knows about your prayers is in one object, `state`, saved on 
 | `stbridget-theme` | Auto, Light or Dark. |
 | `stbridget-data-lang` | English or Latin for the prayers. |
 | `stbridget-data-size` | The text size step (a / A). |
-| `stbridget-data-beads` | Today's taps in the icon rows, so closing the app doesn't lose your place. |
+| `stbridget-data-beads` | Today's taps in the icon rows (and when the first was tapped), so closing the app doesn't lose your place. |
 | `stbridget-data-progress` | Today's furthest prayer opened, for the crimson colouring. |
 
 The last two are only for today: on a new day they start again by themselves.
@@ -31,12 +31,13 @@ Each devotion you begin is a **commitment**:
   createdAt: 1787785331000,
   prayed:      { 0: "2026-08-26T19:05…", 1: "2026-08-27T07:40…", … },
   madeUp:      { 17: true },              // day 17 was marked later
+  begun:       { 1: "2026-08-27T06:52…" }, // when a day's first icon was tapped
   reflections: { 3: { text: "…", updatedAt: "…" } },
   completedAt: null                       // set when the last day is marked
 }
 ```
 
-Days are **numbers** counted from the day it was begun (see [[days-and-dates]]). `prayed` holds only the days that are prayed, each with the moment it was marked. So "how many days prayed" is just the number of keys ([[count]]), and an unmarked day is simply absent.
+Days are **numbers** counted from the day it was begun (see [[days-and-dates]]). `prayed` holds only the days that are prayed, each with the moment it was marked. So "how many days prayed" is just the number of keys ([[count]]), and an unmarked day is simply absent. `begun` is there only for days whose prayers were tapped through in the sheet, for Morning Offering.
 
 ## The whole state
 

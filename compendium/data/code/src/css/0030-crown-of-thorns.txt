@@ -89,11 +89,6 @@ svg.crown {
 .cross-gold {
   fill: var(--gold);
 }
-.cross-line {
-  stroke: var(--gold-ink);
-  stroke-opacity: 0.35;
-  stroke-width: 1;
-}
 .bead {
   cursor: pointer;
   outline: none;
@@ -303,4 +298,10 @@ svg.crown {
 .hero-legend i.t {
   background: var(--bead);
   border: 2px solid var(--blue);
+}
+/* small phones: month rings in rows of four */
+@media (max-width: 360px) {
+  .months {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }

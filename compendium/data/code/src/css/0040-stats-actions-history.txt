@@ -83,11 +83,6 @@
   border-color: var(--gold);
   color: var(--gold-ink);
 }
-.btn.blue {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: var(--paper);
-}
 .btn[disabled] {
   opacity: 0.55;
   cursor: default;

@@ -175,9 +175,3 @@
     filter: drop-shadow(0 0 10px rgba(216, 180, 94, 0.9));
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-  }
-}

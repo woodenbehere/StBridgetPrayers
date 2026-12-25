@@ -8,7 +8,7 @@ A day's prayers count for the day they're marked **on this phone's clock**, from
 
 Every devotion numbers its days from **0**, the day it was begun. [[dateOf]] turns a day number into its date, and [[idxOfDate]] a date into its number; [[todayIdx]] is today's. Both work from local midnight, so praying at 11:58 pm counts for today and 12:02 am for tomorrow, wherever you are.
 
-Every year of a devotion is **365 days** ([[YEAR_DAYS]]): day 0 to 364 for one year, 0 to 4,379 for twelve. That keeps all the arithmetic simple, and matches 15 × 365 = 5,475. The cost is that a year begun before a 29 February ends one calendar day earlier than its anniversary: see [Optimizations & corrections](#/issues).
+Every year of a devotion is **365 days** ([[YEAR_DAYS]]): day 0 to 364 for one year, 0 to 4,379 for twelve. That keeps all the arithmetic simple, and matches 15 × 365 = 5,475. The cost is that a year begun before a 29 February ends one calendar day earlier than its anniversary. The crown says so in that year's twelfth month: *Leap year: ends a day early*.
 
 ## Months of the crown
 
@@ -38,7 +38,7 @@ table(monthsOf(c, 0).map((r, i) => [i + 1, fmtShortY(dateOf(c, r.from)), fmtShor
 
 ## Days in a row
 
-[[streak]] counts back from today while each day is prayed. If today isn't prayed **yet**, it starts at yesterday instead: today isn't over, so a streak isn't broken until a whole day passes without the prayers. Made-up days count, since they fill the gap.
+[[streak]] counts back from today while each day is prayed. If today isn't prayed **yet**, it starts at yesterday instead: today isn't over, so a streak isn't broken until a whole day passes without the prayers. Only days prayed **on their own day** count: a made-up day fills its bead, but the streak stops at it.
 
 [[projected]], the expected finish, is today plus the days still to pray: from tomorrow if today is done, or counting today if it isn't. It assumes one day prayed each day from now on, making up missed days at the end.
 
@@ -47,8 +47,8 @@ id: streak-finish
 title: Days in a row, and the expected finish
 kind: logic
 show: streak, projected
-inputs: Prayed today = 0 | Not yet today = 1 | Missed yesterday = 2 | Missed three days ago = 3
-ideas: Make the streak start only at today: change `c.prayed[t] ? t : t - 1` to `t` | Begin 300 days ago instead of 40 and see the finish come closer
+inputs: Prayed today = 0 | Not yet today = 1 | Missed yesterday = 2 | Missed three days ago = 3 | Made up three days ago = 4
+ideas: Make the streak start only at today: change `ok(t) ? t : t - 1` to `t` | Let made-up days keep a streak going again: change `ok` to `i => c.prayed[i]` and try the last button | Begin 300 days ago instead of 40 and see the finish come closer
 ---
 // a year begun 40 days ago, prayed every day except one (or none)
 const start = new Date(); start.setDate(start.getDate() - 40);
@@ -58,6 +58,7 @@ for (let i = 0; i <= 40; i++) {
   if (input === 2 && i === 39) continue;             // yesterday
   if (input === 3 && i === 37) continue;             // three days ago
   c.prayed[i] = dateOf(c, i).toISOString();
+  if (input === 4 && i === 37) c.madeUp[i] = true;    // prayed later, as made up
 }
 table([[todayIdx(c) + 1, count(c), streak(c), fmtDate(projected(c))]], ['Today is day', 'Days prayed', 'Days in a row', 'Expected finish']);
 ```

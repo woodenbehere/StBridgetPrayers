@@ -13,7 +13,7 @@ shots: 390-dark-8-achievements
 **`achProgress`**: how far towards the goal, never more than it. **`medalBtn`**: a medal as a button, with its name and, if locked, a thin progress bar.
 
 @@ drawAchCard
-**`drawAchCard()`**: the card on the main screen: "Achievements 30 of 39", a gold bar, and four medals: the most recently earned, filled up with the locked ones you're closest to.
+**`drawAchCard(S)`**: the card on the main screen: "Achievements 30 of 39", a gold bar, and four medals: the most recently earned, filled up with the locked ones you're closest to.
 
 @@ openAch
 **`openAch()`**: the full list, grouped by category.

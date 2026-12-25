@@ -24,4 +24,4 @@ First, a stray piece of the swipe code: if the phone cancels a touch (a call com
 **Opening a prayer** (tapping its heading while it's closed) records it as reached and recolours at once.
 
 @@ "e.target.id === 'sheetMark'"
-**The buttons at the end of the sheet**: **I prayed today** marks today ([[markToday]]); **Mark Day 18 as made up** marks that day made up; **Begin this devotion** closes the sheet and opens "Begin a new year". The sheet is redrawn in place, keeping its open sections and scroll.
+**The buttons at the end of the sheet**: **I prayed today** marks today ([[markToday]]); **Mark Day 18 as made up** marks that day made up ([[makeUp]]); **Begin this devotion** closes the sheet and opens "Begin a new year". The sheet is redrawn in place, keeping its open sections and scroll.

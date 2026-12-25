@@ -21,6 +21,8 @@ interface Commitment {
   prayed: Record<number, string>;
   /** day numbers that were marked later, as made up */
   madeUp: Record<number, true>;
+  /** day number → when its first icon was tapped in the prayer sheet (for Morning Offering) */
+  begun?: Record<number, string>;
   /** day number → the reflection written for it */
   reflections: Record<number, { text: string; updatedAt: string }>;
   /** when the last day was marked (ISO time), or null while in progress */
@@ -56,4 +58,6 @@ interface AppState {
 interface BeadState {
   day: string;
   c: Record<string, Record<number, number>>;
+  /** "one:<id>" → when the first icon of today was tapped */
+  t?: Record<string, string>;
 }

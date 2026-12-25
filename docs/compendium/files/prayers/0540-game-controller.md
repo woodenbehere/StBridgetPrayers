@@ -18,7 +18,7 @@ The constants: which buttons mean on and back (in the standard layout, 0 is ✕ 
 @@ "function act(dir)"
 **`act(dir)`**: nothing while typing in a box or with the app in the background. It looks at what's in the middle of the screen:
 - **the main screen** (nothing on top): ✕ opens Today's Prayers at the prayer you're on ([[openPrayers]], [[padReveal]]);
-- **another pop-up**: ✕ presses its OK button, if it has one;
+- **another pop-up**: ✕ presses its OK button if it has one (the earned-achievements pop-up and Deo gratias). Others, like restoring a backup, have no default, so a stray press can't choose for you;
 - **the prayer sheet**: [[padStep]].
 
 `fire` runs it and takes the focus off any button, so a later Enter can't press that button again.

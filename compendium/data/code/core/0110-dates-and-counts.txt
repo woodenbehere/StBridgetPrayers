@@ -41,11 +41,14 @@ function missedList(c) {
   for (let i = 0; i < t; i++) if (!c.prayed[i]) out.push(i);
   return out;
 }
+// days in a row, each prayed on its own day (a made-up day fills the crown but doesn't keep a streak going)
 function streak(c) {
-  let t = Math.min(todayIdx(c), total(c) - 1);
-  let i = c.prayed[t] ? t : t - 1,
+  const t = Math.min(todayIdx(c), total(c) - 1),
+    made = c.madeUp || {},
+    ok = i => c.prayed[i] && !made[i];
+  let i = ok(t) ? t : t - 1,
     s = 0;
-  while (i >= 0 && c.prayed[i]) {
+  while (i >= 0 && ok(i)) {
     s++;
     i--;
   }

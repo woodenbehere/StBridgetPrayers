@@ -29,11 +29,11 @@ function medalBtn(a, S, small) {
     !earned && a.goal > 1 ? `<span class="mp"><i style="width:${((cur / a.goal) * 100).toFixed(1)}%"></i></span>` : '';
   return `<button class="medal-btn${earned ? '' : ' locked'}" data-ach="${a.id}" aria-label="${esc(a.name)}: ${earned ? 'earned' : 'not yet earned'}">${medalSvg(a, earned)}${small ? '' : `<span class="mn">${esc(a.name)}</span>${prog}`}</button>`;
 }
-function drawAchCard() {
+function drawAchCard(S) {
   const el = $('achCard');
   if (!el) return;
-  const S = achStats(),
-    got = ACHIEVEMENTS.filter(a => state.ach && state.ach[a.id]);
+  S = S || achStats();
+  const got = ACHIEVEMENTS.filter(a => state.ach && state.ach[a.id]);
   const recent = [...got].sort((a, b) => state.ach[b.id].localeCompare(state.ach[a.id])).slice(0, 4);
   const next = ACHIEVEMENTS.filter(a => !(state.ach && state.ach[a.id]))
     .sort((a, b) => achProgress(b, S) / b.goal - achProgress(a, S) / a.goal)

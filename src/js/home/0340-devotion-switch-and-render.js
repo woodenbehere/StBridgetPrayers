@@ -27,8 +27,9 @@ function render() {
   drawStats();
   drawNote();
   drawHistory();
-  checkAch();
-  drawAchCard();
+  const S = achStats(); // worked out once, for both
+  checkAch(S);
+  drawAchCard(S);
   const c = current();
   $('prayBtn').textContent = c && count(c) >= total(c) ? 'The Prayers' : 'Today’s Prayers';
 }

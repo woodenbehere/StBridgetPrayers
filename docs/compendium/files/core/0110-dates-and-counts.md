@@ -23,7 +23,7 @@ The arithmetic of the year. See [[days-and-dates]].
 **`missedList(c)`**: every day before today that isn't marked, in order.
 
 @@ streak
-**`streak(c)`**: days in a row, counting back from today, or from yesterday if today isn't marked yet (so the streak doesn't drop to 0 at midnight before you've had a chance to pray). A made-up day counts like any other prayed day.
+**`streak(c)`**: days in a row, counting back from today, or from yesterday if today isn't marked yet (so the streak doesn't drop to 0 at midnight before you've had a chance to pray). Only days prayed on their own day count: a made-up day fills its bead on the crown, but the streak stops at it, so "days in a row" means what it says.
 
 @@ projected
 **`projected(c)`**: the finish date if you pray one day of prayers every day from now on: today plus the days left (minus one if today isn't done yet, since today will be one of them). With no misses that's the anniversary; each missed day not yet made up pushes it a day later.

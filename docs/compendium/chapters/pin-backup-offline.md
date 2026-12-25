@@ -31,15 +31,15 @@ print(`Stored: ${saved}`);
 print(`Found the PIN ${found} in ${(performance.now() - t0).toFixed(1)} ms`);
 ```
 
-The prayers, intentions and reflections themselves are stored unencrypted. The PIN keeps a curious person who picks up the phone out of the app; it doesn't protect against someone with the phone's storage. After two minutes in the background, the app locks again.
+The prayers, intentions and reflections themselves are stored unencrypted, and the PIN screen says so when a PIN is made. The PIN keeps a curious person who picks up the phone out of the app; it doesn't protect against someone with the phone's storage. After two minutes in the background, the app locks again.
 
 **Forgot PIN?** can't recover it (there's nothing to recover from). It offers to erase everything and start again, after which a backup can be restored. **Clear history** asks for the PIN first, so it can't be done by accident or by someone else.
 
 ## Backups
 
-Everything lives on one phone. **Save a backup** downloads the whole saved state as a readable file (`st-bridget-backup-2026-12-24.json`); **Restore a backup** reads one back ([[src/js/app/0910-backup.js]]). That's how to move to a new phone, or recover after the browser's data is cleared. The PIN, theme and language aren't in it.
+Everything lives on one phone. **Save a backup** downloads the whole saved state as a readable file (`st-bridget-backup-2026-12-24.json`); **Restore a backup** reads one back ([[src/js/app/0910-backup.js]]). That's how to move to a new phone, or recover after the browser's data is cleared. It includes the theme, language and text size, but never the PIN.
 
-Restoring **replaces** everything on the phone with the file's contents.
+Restoring asks first: the **Restore this backup?** pop-up says what's in the file ("1 devotion · 214 days prayed · saved Tue, Nov 3, 2026") beside what's on the phone, offers to save a backup of the phone first, and only **Replace with backup** replaces anything. A backup also carries the theme, language and text size; never the PIN.
 
 ## The intentions journal
 

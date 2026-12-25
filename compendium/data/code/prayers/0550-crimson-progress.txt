@@ -60,10 +60,7 @@ $('prayBody').addEventListener('click', e => {
     redrawKeepingPlace();
   } else if (e.target.id === 'sheetMakeUp' && c) {
     const i = +e.target.dataset.i;
-    c.prayed[i] = new Date().toISOString();
-    c.madeUp = c.madeUp || {};
-    c.madeUp[i] = true;
-    if (!afterMark(c, i)) toast(`${dayName(c, i)} marked as made up`);
+    if (!makeUp(c, i)) toast(`${dayName(c, i)} marked as made up`);
     redrawKeepingPlace();
   } else if (e.target.id === 'sheetBegin') {
     hide('prayOverlay');

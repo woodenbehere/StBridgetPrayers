@@ -62,7 +62,7 @@
     }
     if (top.id !== 'prayOverlay') {
       if (dir > 0) {
-        const ok = top.querySelector('#badgeOk,#achNewDone,#celebDone');
+        const ok = top.querySelector('#achNewDone,#celebDone');
         if (ok) ok.click();
       }
       return;

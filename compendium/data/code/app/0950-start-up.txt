@@ -1,11 +1,16 @@
 /* Start-up: relock after 2 minutes, first draw, offline support */
-// lock again after the page has been in the background for 2 minutes; refresh "today" when returning
-let hiddenAt = 0;
+// lock again after the page has been in the background for 2 minutes. On returning, redraw (today may have
+// changed); turn the crown back to today's month only after those 2 minutes or when the day has changed.
+let hiddenAt = 0,
+  hiddenDay = '';
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) hiddenAt = Date.now();
-  else {
-    if (hiddenAt && Date.now() - hiddenAt > 120000 && $('lockScreen').hidden) lock();
-    view.cid = null;
+  if (document.hidden) {
+    hiddenAt = Date.now();
+    hiddenDay = todayKey();
+  } else {
+    const long = hiddenAt && Date.now() - hiddenAt > 120000;
+    if (long && $('lockScreen').hidden) lock();
+    if (long || hiddenDay !== todayKey()) view.cid = null;
     render();
   }
 });

@@ -33,7 +33,7 @@ function resumePlace() {
   if (slot) {
     const sec = slot.closest('details.psec');
     if (sec) sec.open = true;
-    t = slot.closest('li') || sec;
+    t = sec;
   } else t = $('doneSlot');
   alignTo(t);
 }

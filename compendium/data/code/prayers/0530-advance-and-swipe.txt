@@ -7,6 +7,9 @@ function setRow(st, n) {
   n = Math.max(0, Math.min(len, n));
   if (n === before) return;
   cnt[st] = n;
+  const bk = kind + ':' + (current() ? current().id : 'x');
+  bdState.t = bdState.t || {};
+  if (n > before && !bdState.t[bk]) bdState.t[bk] = new Date().toISOString();
   bdSave();
   const sh = $('prayOverlay').querySelector('.sheet'),
     y = sh.scrollTop,
@@ -52,6 +55,13 @@ function allPrayed() {
     const t = todayIdx(c);
     if (t >= 0 && t < total(c) && !c.prayed[t]) {
       markToday(c);
+      redrawKeepingPlace();
+      return;
+    }
+    // after the calendar has ended, a whole day's prayers make up the earliest missed day
+    const m = t >= total(c) ? missedList(c) : [];
+    if (m.length) {
+      if (!makeUp(c, m[0])) toast(`${dayName(c, m[0])} marked as made up`);
       redrawKeepingPlace();
       return;
     }

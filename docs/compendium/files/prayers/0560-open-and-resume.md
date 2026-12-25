@@ -21,7 +21,7 @@ See [[swipe-and-controller]].
 | every prayer said but today not marked | the mark button |
 | already marked | the top |
 
-Today's counts are saved on every tap ([[bdSave]]), so this works even after the app has been closed completely. (The `closest('li')` is a leftover from the Rosary app, where rows are list items; here the section itself is the target.)
+Today's counts are saved on every tap ([[bdSave]]), so this works even after the app has been closed completely.
 
 @@ alignTo
 **`alignTo(t)`**: scrolls so `t` sits 4 px under the sheet's header, jumping straight there (no smooth scroll). Near the end of the sheet there may not be enough below to scroll that far, so it stretches the empty spacer at the bottom until there is. The spacer changes the sheet's height, so it works the size out three times to settle it. It waits one frame first (`requestAnimationFrame`), so sections just opened have their real height.

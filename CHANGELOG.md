@@ -2,6 +2,19 @@
 
 Newest first. Each version matches the footer and the cache name in sw.js.
 
+## v24 — 2026-12-25
+
+- Restoring a backup now shows what's in the file beside what's on the phone, and asks before replacing anything (with an offer to save a backup first). Backups now include the theme, language and text size.
+- Days in a row and "A Year Unbroken" count only days prayed on their own day; made-up days still count toward everything else.
+- The Shroud and Latin achievements wait until their sheet is closed instead of covering it.
+- Clear history and Forgot PIN also clear today's taps and progress.
+- Morning Offering goes by when the day's prayers were begun (the first icon tapped).
+- Coming back to the app keeps the month you were looking at, unless you were away over two minutes or the day changed.
+- After the calendar has ended, finishing the day's prayers makes up the earliest missed day.
+- The crown says "Leap year: ends a day early" in the twelfth month of a year with a 29 February.
+- The PIN screen says the prayers aren't encrypted.
+- Achievement numbers are worked out once per redraw; leftover code and styles removed; small-screen and reduced-motion styles moved to the stylesheets they belong to.
+
 ## v23 — 2026-12-24
 
 - Added the Code Compendium at `compendium/`: 17 chapters, every file explained, 11 live examples, screenshots with sample history, and a list of problems found (not yet fixed). The app's service worker now leaves `compendium/` alone; the app itself is otherwise unchanged.

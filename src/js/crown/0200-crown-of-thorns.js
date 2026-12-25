@@ -52,7 +52,6 @@ function drawCrown() {
       const a = ((-90 + k * 12) * Math.PI) / 180;
       s += `<circle cx="${(CX + R * Math.cos(a)).toFixed(1)}" cy="${(CY + R * Math.sin(a)).toFixed(1)}" r="8" fill="var(--bead)" stroke="var(--bead-edge)" stroke-width="1.2" opacity=".7"/>`;
     }
-    const k = KINDS[kind];
     s += `<text class="c-small" x="${CX}" y="${CY - 28}">${kind === 'one' ? '365 days' : '12 years'}</text><text class="c-big" x="${CX}" y="${CY + 14}">${kind === 'one' ? '1' : '12'}</text><text class="c-cap" x="${CX}" y="${CY + 42}">${kind === 'one' ? 'year of prayer' : 'years of prayer'}</text><text class="c-cap" x="${CX}" y="${CY + 64}" style="fill:var(--muted)">Tap to begin</text>`;
     svg.innerHTML = s;
     svg.setAttribute('aria-label', 'No devotion begun yet');
@@ -111,6 +110,13 @@ function drawCrown() {
             ? 'Tap a month below for today'
             : 'Tap today’s bead when prayed';
   s += `<text class="c-cap" x="${CX}" y="${CY + 62}" style="fill:var(--muted);font-size:13.5px">${cap}</text>`;
+  // every year of prayer is 365 days, so a year with a 29 February in it ends the day before its anniversary
+  if (view.m === 11) {
+    const y0 = dateOf(c, view.y * YEAR_DAYS),
+      y1 = dateOf(c, (view.y + 1) * YEAR_DAYS);
+    if (y1.getDate() !== y0.getDate() || y1.getMonth() !== y0.getMonth())
+      s += `<text class="c-cap" x="${CX}" y="${CY + 82}" style="fill:var(--muted);font-size:12px">Leap year: ends a day early</text>`;
+  }
   svg.innerHTML = s;
   svg.setAttribute('aria-label', `${yl}month ${view.m + 1} of 12: ${done} of ${n} days prayed`);
 }

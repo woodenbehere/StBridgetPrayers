@@ -6,7 +6,7 @@ See [[swipe-and-controller]].
 
 @@ ^
 **`setRow(st, n)`**: set step `st` to `n` lit icons; every way of moving (a tap, a swipe, Prayed ›, the controller) ends here.
-- The count is saved at once ([[bdSave]]).
+- The count is saved at once ([[bdSave]]), with the time of the day's first tap if this is it ([[bdBegun]]).
 - The sheet is redrawn, keeping which sections are open and where it's scrolled, so nothing jumps.
 - The icon just lit **pops**, and the phone gives a tiny buzz (8 ms) where it can.
 
@@ -14,7 +14,7 @@ See [[swipe-and-controller]].
 **A row just finished**: all its icons pop one after another (60 ms apart). If that was the last step of the day, [[allPrayed]]. Otherwise, after 0.45 s (time to see the pop), this section closes and the next one opens, scrolled to just under the header.
 
 @@ allPrayed
-**`allPrayed()`**: if today isn't marked yet, mark it ([[markToday]]) and redraw, which turns every prayer crimson and says "Day 47 prayed". Otherwise (already marked, or after the calendar has ended) a toast: "All the prayers are prayed. Thanks be to God."
+**`allPrayed()`**: if today isn't marked yet, mark it ([[markToday]]) and redraw, which turns every prayer crimson and says "Day 47 prayed". After the calendar has ended, a whole day's prayers make up the earliest missed day instead ([[makeUp]]): "Day 18 marked as made up". Otherwise (today already marked, or nothing left to make up) a toast: "All the prayers are prayed. Thanks be to God."
 
 @@ stepBead
 **`stepBead(dir)`**: one step on (+1) or back (−1) from where you are. Going back from the first icon of a step crosses into the previous prayer: that one opens, this one closes, and the previous prayer is brought to the top. Back from the very first prayer does nothing; on past the end does nothing.

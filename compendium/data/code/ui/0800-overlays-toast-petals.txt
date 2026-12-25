@@ -5,14 +5,16 @@ function show(id) {
 }
 function hide(id) {
   $(id).hidden = true;
+  // an achievement held back while its sheet was open (the Shroud, the Latin) shows once that sheet closes
+  if (achPending.length) setTimeout(flushAch, 350);
 }
 document.querySelectorAll('.overlay').forEach(o =>
   o.addEventListener('click', e => {
-    if (e.target === o) o.hidden = true;
+    if (e.target === o) hide(o.id);
   })
 );
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') document.querySelectorAll('.overlay').forEach(o => (o.hidden = true));
+  if (e.key === 'Escape') document.querySelectorAll('.overlay:not([hidden])').forEach(o => hide(o.id));
 });
 let toastT;
 function toast(msg) {

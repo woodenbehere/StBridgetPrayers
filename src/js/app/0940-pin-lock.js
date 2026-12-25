@@ -49,7 +49,11 @@ function lock(mode) {
       'Enter your PIN to permanently delete every year of prayer, intention, reflection and journal entry.',
       true
     );
-  else setLockText('Create a 4-digit PIN', 'You’ll enter it each time you open this page.');
+  else
+    setLockText(
+      'Create a 4-digit PIN',
+      'You’ll enter it each time you open this page. It keeps others out of the app on this phone, but your prayers aren’t encrypted, so keep the phone itself locked too.'
+    );
 }
 function unlock() {
   document.body.classList.remove('locked');
@@ -73,6 +77,7 @@ function submitPin() {
   if (lockMode === 'clear') {
     if (pinRec && hashPin(entry, pinRec.salt) === pinRec.hash) {
       const dk = state.defaultKind;
+      clearDayKeys();
       state = blankState();
       state.defaultKind = dk;
       state.updatedAt = Date.now();
@@ -170,6 +175,7 @@ $('forgotBtn').onclick = () => {
       localStorage.removeItem(PIN_KEY);
       localStorage.removeItem(LS_KEY);
     } catch (e) {}
+    clearDayKeys();
     pinRec = null;
     state = blankState();
     kind = 'one';
@@ -180,6 +186,14 @@ $('forgotBtn').onclick = () => {
     lock('create');
   };
 };
+// today's taps and progress belong to the history being cleared (the language and text size stay)
+function clearDayKeys() {
+  bdState = { day: '', c: {} };
+  try {
+    localStorage.removeItem(BEAD_KEY);
+    localStorage.removeItem(PROG_KEY);
+  } catch (e) {}
+}
 function resetFoot() {
   const f = $('lockFoot');
   f.innerHTML = `<button class="link-btn" id="forgotBtn">Forgot PIN?</button>`;

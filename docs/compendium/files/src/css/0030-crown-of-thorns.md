@@ -9,7 +9,7 @@ How the crown drawn by [[drawCrown]] looks. See [[the-crown-of-thorns]].
 **The card and the year tabs**: the year tabs (twelve years only) scroll sideways with no scroll bar; the chosen year is crimson, and the current year has a gold border. Each tab has a thin bar showing how much of that year is prayed.
 
 @@ "svg.crown {"
-**The wreath**: two brown strands and their thorns, and the gold cross at the centre. (`.cross-line` is a leftover: nothing draws one.)
+**The wreath**: two brown strands and their thorns, and the gold cross at the centre.
 
 @@ ".bead {"
 **The beads**, one class per state:
@@ -30,3 +30,6 @@ The invisible `.hit` circle is larger than the bead, so a thumb doesn't have to 
 
 @@ "@keyframes pulse"
 The two animations: `pulse` for today's ring, `glow` for a bead just marked.
+
+@@ "/* small phones: month rings in rows of four */"
+**Small phones** (360 px and under): the month rings go four to a row instead of six.

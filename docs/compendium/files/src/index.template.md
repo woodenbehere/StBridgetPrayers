@@ -37,7 +37,7 @@ Most of these are empty boxes with an `id`; [[render]] draws what goes in them.
 **Add to your home screen**: the steps are written in by [[app/0930-install.js]] for an iPhone or other phones.
 
 @@ "<div class="overlay" id="journalOverlay""
-**The intentions journal**, **a reflection** (a lined notepad), **a prayed day**, **a missed day** and **reading a reflection**: the pop-ups of [[app/0920-intentions-journal.js]], [[days/0410-reflections.js]] and [[days/0400-marking-days.js]].
+**The intentions journal**, **a reflection** (a lined notepad), **a prayed day**, **a missed day**, **restoring a backup** (what's in the file beside what's on the phone, before anything is replaced) and **reading a reflection**: the pop-ups of [[app/0920-intentions-journal.js]], [[days/0410-reflections.js]], [[days/0400-marking-days.js]] and [[app/0910-backup.js]].
 
 @@ "<div class="overlay" id="shroudOverlay""
 **The Shroud**: the count and bar, the frame that scrolls when zoomed with its empty SVG, the legend, − / +, and the box that explains a tapped region ([[shroud/0610-shroud-drawing.js]]).

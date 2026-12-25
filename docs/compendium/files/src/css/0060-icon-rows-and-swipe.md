@@ -13,7 +13,7 @@ shots: 390-light-5-prayers
 **The Our Father and Hail Mary drop-downs** shown in a prayer that isn't the current one: smaller, blue, on a tinted background.
 
 @@ "#prayBody {"
-**The prayer text**: `--ps` starts at 1, and every size is multiplied by it. The promises are a numbered list with the numbers in small amber circles. (`.rub` and `blockquote` are no longer drawn by anything.)
+**The prayer text**: `--ps` starts at 1, and every size is multiplied by it. The promises are a numbered list with the numbers in small amber circles.
 
 @@ ".dialog {"
 **Small dialogs** (a day, a missed day, a new devotion): rounded all round, with a row of equal buttons. The two devotion choices in "Begin a new year" are cards; the chosen one gets a crimson border.

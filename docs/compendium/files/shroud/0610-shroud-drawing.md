@@ -30,4 +30,4 @@ shots: 390-light-7-shroud
 **Tapping the cloth**: the tap's position is converted to the drawing's own units (the SVG can be any size on screen), and the nearest mark within 14 units decides the region. Tapping the same region again, or empty linen, clears the choice.
 
 @@ "$('shroudBtn').onclick = () => {"
-**Opening the Shroud** earns "Before the Shroud" the first time ([[flagAch]]), resets the zoom and the choice, and draws it.
+**Opening the Shroud** resets the zoom and the choice, draws it and shows it. Then it earns "Before the Shroud" the first time ([[flagAch]]): after the sheet is open, so the medal's pop-up waits until the Shroud is closed instead of covering it.

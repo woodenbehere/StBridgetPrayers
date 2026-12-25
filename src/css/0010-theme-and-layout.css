@@ -183,3 +183,33 @@ h1 {
   gap: 8px;
   flex: none;
 }
+/* small phones: the header buttons shrink */
+@media (max-width: 430px) {
+  .install-btn span {
+    display: none;
+  }
+  .install-btn {
+    padding: 0;
+    width: 44px;
+    justify-content: center;
+  }
+}
+@media (max-width: 360px) {
+  .head-btns {
+    gap: 6px;
+  }
+  .theme-btn {
+    min-width: 40px;
+    height: 40px;
+  }
+  .lock-btn {
+    width: 40px;
+  }
+}
+/* when the phone asks for less motion: no animations or transitions anywhere */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

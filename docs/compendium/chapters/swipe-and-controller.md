@@ -28,7 +28,8 @@ What ✕ does depends on what's in front (`act`):
 | the main screen | opens Today's Prayers at the prayer you're on |
 | the prayers, with the current prayer closed | opens it (so you see a prayer before it's counted) |
 | the prayers | the next icon; with every step done, presses the mark button |
-| any other pop-up | its OK button |
+| the achievements pop-up, Deo gratias | its OK button |
+| any other pop-up | nothing: a choice like restoring a backup is never made by a stray press |
 
 The **right stick** scrolls whatever is under the middle of the screen, faster the further it's pushed (the speed rises with the square of the tilt, beyond a 22 % dead zone for a stick that never quite rests at the centre).
 

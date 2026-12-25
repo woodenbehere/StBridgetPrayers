@@ -25,7 +25,7 @@ The main screen's picture is a crown of thorns with one bead for each day of a m
 | `missed` | before today, not prayed | a dashed outline |
 | `future` | still ahead | faint |
 
-A day with a reflection also gets a small gold star. Inside the ring, each bead's date; in the middle, "Month 4 of 12", the month's count ("19 / 30"), its dates and a line saying what to do next.
+A day with a reflection also gets a small gold star. Inside the ring, each bead's date; in the middle, "Month 4 of 12", the month's count ("19 / 30"), its dates and a line saying what to do next. In the twelfth month of a year with a 29 February in it, a last line says *Leap year: ends a day early*.
 
 ```try
 id: crown

@@ -102,12 +102,6 @@
   text-transform: none;
   color: var(--muted);
 }
-.next-prayer .np-of {
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: 500;
-  color: var(--muted);
-}
 .next-prayer p {
   margin: 6px 0 0;
   font-size: calc(18px * var(--ps));
@@ -167,19 +161,6 @@ details.sub .prayer {
 }
 .prayer p {
   margin: 0 0 0.8em;
-}
-.prayer .rub {
-  font-family: var(--f-ui);
-  font-size: 13px;
-  color: var(--muted);
-  letter-spacing: 0.02em;
-  margin: 2px 0 10px;
-}
-.prayer blockquote {
-  margin: 0 0 0.8em;
-  padding-left: 14px;
-  border-left: 3px solid var(--gold);
-  font-style: italic;
 }
 .promises {
   padding-left: 0;

@@ -57,4 +57,4 @@ for (const name of ['of', 'hm', 'crown', 'nails', 'heartFlame'])
 
 - **Search** (the magnifying glass) finds any function, file or chapter by name.
 - **The code map** in the appendices lists every file with every name defined in it.
-- **Optimizations & corrections** lists the problems found while writing this book. None of them have been fixed yet.
+- **Optimizations & corrections** lists problems found in the code. The twelve found while writing this book were fixed in v24; new findings go there.

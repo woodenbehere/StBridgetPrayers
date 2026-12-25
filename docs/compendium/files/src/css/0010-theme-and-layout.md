@@ -19,3 +19,9 @@ The foundation every other stylesheet builds on. See [[styles-and-themes]].
 
 @@ "button {"
 **Buttons, focus and the header**: a blue focus ring for keyboard users, the eyebrow line in small crimson capitals, the title in Cinzel sized by the screen's width (`clamp`), and the round header buttons (44 px, a comfortable thumb target). The Install button is crimson so it stands out.
+
+@@ "/* small phones: the header buttons shrink */"
+**Small phones**: under 430 px the Install button shows only its icon; under 360 px the header buttons shrink to 40 px and sit closer together.
+
+@@ "/* when the phone asks for less motion: no animations or transitions anywhere */"
+**Reduced motion**: if the phone asks for less motion, every animation and transition in the app is switched off. `!important` lets this one rule win over all the others, wherever they are.

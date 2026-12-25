@@ -40,10 +40,8 @@ function drawPrayers() {
   h += sec('✝', esc(D.introTitle), para(D.intro), false, 'c');
   let step = 0;
   const cs = curStep();
-  const rowBody = (st, staticHtml, rub) =>
-    (rub ? `<p class="rub">${esc(rub)}</p>` : '') +
-    bdRow(st) +
-    (st === cs ? `<div class="next-slot">${nextBox(st)}</div>` : staticHtml);
+  const rowBody = (st, staticHtml) =>
+    bdRow(st) + (st === cs ? `<div class="next-slot">${nextBox(st)}</div>` : staticHtml);
   if (D.opening) h += sec('✝', esc(D.openingTitle), rowBody(step, para(D.opening)), false, 'c', null, step++);
   D.prayers.forEach((p, k) => {
     const stat = `${sub(T('Our Father', 'Pater Noster'), P.ourFather)}${sub(T('Hail Mary', 'Ave Maria'), P.hailMary)}<div style="height:10px"></div>${para(p.text)}`;

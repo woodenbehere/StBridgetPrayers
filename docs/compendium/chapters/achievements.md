@@ -9,7 +9,7 @@ There are 39 achievements in seven categories ([[ACHIEVEMENTS]], listed in full 
 
 ## Worked out from history
 
-Almost every achievement is worked out from the devotions themselves, so a restored backup earns them all back. [[achStats]] goes through every devotion once and works out a dozen numbers: days prayed, Our Fathers, the longest run of days in a row, full months of the crown, Fridays, reflections, years complete, and so on. Each achievement just names one of those numbers and a goal: "Forty Days" is `v: S => S.longest`, `goal: 40`.
+Almost every achievement is worked out from the devotions themselves, so a restored backup earns them all back. Days in a row count only days prayed on their own day, so "A Year Unbroken" really is unbroken; Morning Offering goes by when the day's prayers were begun (the first icon tapped). [[achStats]] goes through every devotion once and works out a dozen numbers: days prayed, Our Fathers, the longest run of days in a row, full months of the crown, Fridays, reflections, years complete, and so on. Each achievement just names one of those numbers and a goal: "Forty Days" is `v: S => S.longest`, `goal: 40`.
 
 The only two that history can't show, opening the Shroud and praying in Latin, are kept as `flags` when they happen ([[flagAch]]).
 
@@ -19,7 +19,7 @@ title: The numbers behind the medals
 kind: logic
 show: achStats
 inputs: 120 days, 3 missed = 120 | A whole year = 365 | Two weeks = 14
-ideas: Stop made-up days counting toward the longest run, so "A Year Unbroken" means what it says | Add a Friday count for twelve years only
+ideas: Make day 50 a made-up day (`c.madeUp[50] = true` before the line with `state =`) and see the longest run split in two | Add a Friday count for twelve years only
 ---
 // one devotion, begun `input` days ago, prayed every day except a few
 const start = new Date(); start.setDate(start.getDate() - input + 1);
@@ -34,7 +34,7 @@ print(`${got.length} of ${ACHIEVEMENTS.length} earned: ${got.map(a => a.name).jo
 
 ## When they're checked
 
-[[checkAch]] runs at the end of every [[render]]. Anything newly reached is dated today and queued, and [[flushAch]] shows the queue as one pop-up with petals, never on top of the PIN screen. The very first check, for history that existed before achievements were added, credits everything at once in a single "You've already earned…" pop-up instead of one each.
+[[checkAch]] runs at the end of every [[render]]. Anything newly reached is dated today and queued, and [[flushAch]] shows the queue as one pop-up with petals, never on top of the PIN screen. The two earned by opening something (the Shroud, the Latin) wait until that sheet is closed, so the medal doesn't cover what you just opened. The very first check, for history that existed before achievements were added, credits everything at once in a single "You've already earned…" pop-up instead of one each.
 
 !shot 390-light-2-achievements-earned | The first check, after a sample history is loaded
 

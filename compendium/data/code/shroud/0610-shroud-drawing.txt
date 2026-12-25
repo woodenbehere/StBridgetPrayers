@@ -190,7 +190,6 @@ $('shroudSvg').addEventListener('click', e => {
   drawShroud();
 });
 $('shroudBtn').onclick = () => {
-  flagAch('shroud');
   shSel = null;
   shZoom = 0;
   drawShroud();
@@ -198,5 +197,6 @@ $('shroudBtn').onclick = () => {
   show('shroudOverlay');
   $('shroudOverlay').querySelector('.sheet').scrollTop = 0;
   $('shFrame').scrollTop = 0;
+  flagAch('shroud'); // after the Shroud is open, so its achievement waits until it's closed
 };
 $('shroudClose').onclick = () => hide('shroudOverlay');

@@ -34,3 +34,5 @@ The date of each day is written just inside the circle, today's in blue.
 
 @@ drawCrown / const first = dateOf(c, mo.from),
 **The centre**: "Month 4 of 12" (with "Year 2 ·" for twelve years), the count for the month ("28 / 30"), the month's dates, and a line that says what to do next: *Tap today's bead when prayed*, *Today is prayed. God bless you.*, *Tap a month below for today* (when looking at another month), *Make up the days that remain* (after the calendar year has ended), or *Deo gratias* when it's complete.
+
+In month 12 of a year that has a 29 February in it, a last line says *Leap year: ends a day early*: every year of prayer is 365 days ([[YEAR_DAYS]]), so that month ends the day before the anniversary.

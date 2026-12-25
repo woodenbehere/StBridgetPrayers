@@ -33,9 +33,16 @@ function achStats() {
     S.of += n * per;
     S.madeUp += Object.keys(c.madeUp || {}).length;
     S.refl += Object.values(c.reflections || {}).filter(r => r && r.text).length;
+    // days in a row, each prayed on its own day: a made-up day fills the gap on the crown but breaks the run
+    const made = c.madeUp || {};
     let run = 0,
       prev = -2;
     for (const i of idx) {
+      if (made[i]) {
+        run = 0;
+        prev = -2;
+        continue;
+      }
       run = i === prev + 1 ? run + 1 : 1;
       prev = i;
       if (run > S.longest) S.longest = run;
@@ -70,13 +77,16 @@ function achStats() {
       const d = dateOf(c, i),
         iso = c.prayed[i],
         at = new Date(iso),
-        same = !isNaN(at) && midnight(at).getTime() === midnight(d).getTime();
+        same = !isNaN(at) && midnight(at).getTime() === midnight(d).getTime(),
+        // Morning Offering goes by when the day's prayers were begun (the first icon tapped), when that's known
+        b = c.begun && c.begun[i] ? new Date(c.begun[i]) : at,
+        bSame = !isNaN(b) && midnight(b).getTime() === midnight(d).getTime();
       if (d.getDay() === 5) fridays.add(d.toDateString());
       if (d.getMonth() === 6 && d.getDate() === 23) S.bridget = 1;
       const gf = easterOf(d.getFullYear());
       gf.setDate(gf.getDate() - 2);
       if (midnight(gf).getTime() === midnight(d).getTime()) S.goodFriday = 1;
-      if (same && at.getHours() < 7) S.morning = 1;
+      if (bSame && b.getHours() < 7) S.morning = 1;
       if (same && at.getHours() >= 21) S.night = 1;
     }
     // Holy Week: Palm Sunday through Holy Saturday, all prayed in this devotion
@@ -101,10 +111,10 @@ function achStats() {
 }
 let achPending = [],
   achFirstRun = false;
-function checkAch() {
+function checkAch(S) {
   if (!state.ach) state.ach = {};
-  const S = achStats(),
-    now = new Date().toISOString(),
+  S = S || achStats();
+  const now = new Date().toISOString(),
     fresh = [];
   for (const a of ACHIEVEMENTS)
     if (!state.ach[a.id] && a.v(S) >= a.goal) {
@@ -124,11 +134,17 @@ function flagAch(f) {
   if (state.flags[f]) return;
   state.flags[f] = true;
   save();
-  checkAch();
-  drawAchCard();
+  // these two are earned the moment the Shroud or the Latin opens: hold the pop-up until that sheet is closed
+  achHeld = f === 'shroud' ? 'shroudOverlay' : 'prayOverlay';
+  const S = achStats();
+  checkAch(S);
+  drawAchCard(S);
 }
+let achHeld = null;
 function flushAch() {
   if (!achPending.length || !$('lockScreen').hidden) return;
+  if (achHeld && !$(achHeld).hidden) return;
+  achHeld = null;
   const list = achPending.splice(0);
   $('achNewTitle').textContent = achFirstRun
     ? `You’ve already earned ${list.length === 1 ? 'an achievement' : list.length + ' achievements'}`
