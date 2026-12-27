@@ -2,6 +2,10 @@
 
 Newest first. Each version matches the footer and the cache name in sw.js.
 
+## v25 — 2026-12-27
+
+- An update to this app no longer clears the other Parden apps' offline copies. All the apps share one address (woodenbehere.github.io) and so one set of caches; the service worker now clears only this app's own old caches.
+
 ## v24 — 2026-12-25
 
 - Restoring a backup now shows what's in the file beside what's on the phone, and asks before replacing anything (with an offer to save a backup first). Backups now include the theme, language and text size.
